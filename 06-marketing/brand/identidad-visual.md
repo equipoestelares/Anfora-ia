@@ -16,7 +16,7 @@ ultima_actualizacion: 2026-12-05
 - **Separador:** línea horizontal con una estrella de cuatro puntas en el centro.
 - **Descriptor:** "ARQUITECTURA FINANCIERA" en sans serif, mayúsculas y con espaciado amplio.
 - **Versiones disponibles:** con fondo Pergamino (`#F4EEE4`) y sin fondo (PNG transparente). Ambas en un solo color sobre fondo claro, a 4067×4037 px.
-- **Ubicación:** carpeta del equipo `imagenes/` (no se copian al repositorio).
+- **Ubicación:** los originales están en la carpeta del equipo, en `imagenes/`. La versión sin fondo está copiada en el repositorio, en [`06-marketing/piezas-de-marca/marca/assets/logos/logo-positivo.png`](../piezas-de-marca/marca/assets/logos/logo-positivo.png), para crear piezas.
 
 [POR VALIDAR] **Color del logo frente a la paleta.** El trazo del logo es `#DF6334`, un naranja más vivo que el Terracota del manual (`#C4633A`). Hay que decidir cuál es el oficial y unificarlos.
 
@@ -77,6 +77,10 @@ Ambas familias están en Google Fonts.
 
 - El emoji 🏺 acompaña la marca en el perfil de Instagram de referencia.
 - La inicial **Á** se usa como avatar en la referencia de perfil.
+
+## Piezas para redes
+
+Las imágenes de redes se crean con el [kit de piezas de marca](../piezas-de-marca/LEEME.md). El kit traduce esta paleta y esta tipografía a variables CSS.
 
 ## Pendiente
 
