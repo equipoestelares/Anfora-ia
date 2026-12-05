@@ -7,12 +7,14 @@ dominio: tecnologia-seguridad
 ambito: Diseño detallado de los workflows de n8n del PROJ-0001, para aprobar antes de construir
 fuente: "Diseño de Claude Code, 2026-12-05, basado en DEC-0002, DEC-0003, DEC-0004, la decisión D7 (agente único) y ANALISIS-FLUJOS-REFERENCIA.md"
 ultima_actualizacion: 2026-12-05
-version: "0.1"
+version: "0.2"
 ---
 
 # Especificación del flujo de atención inicial
 
-> **RECOMENDACIÓN, versión 0.1.** No se construye nada en n8n hasta que la dirección apruebe este documento y dé la orden explícita. Lo marcado `[POR VALIDAR]` bloquea la parte que depende de ello, no el resto.
+> **Cambios en la v0.2 (2026-12-05):** ingreso mínimo de 5 millones, CRM EspoCRM, y decisión D8: un solo Postgres con pgvector, sin Redis ni Qdrant (sección 3.1, `DEC-0005`).
+
+> **RECOMENDACIÓN, versión 0.2.** No se construye nada en n8n hasta que la dirección apruebe este documento y dé la orden explícita. Lo marcado `[POR VALIDAR]` bloquea la parte que depende de ello, no el resto.
 
 ## 1. Alcance
 
@@ -41,11 +43,25 @@ Todas se crean en n8n. Ningún nodo lleva secretos.
 |---|---|---|---|
 | `OpenAI Anfora` | OpenAI | Agente, transcripción de audio y descripción de imágenes | Dirección |
 | `Chatwoot API Anfora` | HTTP con plantilla de header: `api_access_token` | Responder, notas, etiquetas y cambio de estado | Dirección |
-| `Postgres Anfora` | Postgres | Memoria del agente | Dirección |
-| `Redis Anfora` | Redis | Agrupación de mensajes | Dirección |
-| `CRM Anfora` | [POR VALIDAR] según la API del CRM (P1) | Guardar el lead | Dirección |
+| `Postgres Anfora` | Postgres | Memoria del agente, agrupación de mensajes y, en la fase 2, vectores con pgvector ([`DEC-0005`](../../00-governance/decisions/DEC-0005-postgres-pgvector-para-el-agente.md)) | Dirección |
+| `CRM Anfora` | HTTP con plantilla de header: `X-Api-Key` | Buscar, crear y actualizar leads en EspoCRM | Dirección (API Key de un usuario de tipo API en EspoCRM) |
 
-[POR VALIDAR] Si Postgres y Redis ya existen en la VPS o hay que montarlos. Chatwoot trae su propio Postgres y Redis; se recomienda **no** compartir sus bases. Como mucho, usar una base o un índice de Redis aparte.
+Postgres y Redis **no existen** en la VPS (dirección, 2026-12-05). Chatwoot trae su propio Postgres y Redis internos, que **no** se comparten con n8n.
+
+### 3.1 Decisión D8: bases de datos del agente
+
+> **Decidida el 2026-12-05: opción A, un solo Postgres con pgvector** ([`DEC-0005`](../../00-governance/decisions/DEC-0005-postgres-pgvector-para-el-agente.md)). La tabla queda como registro de lo que se comparó.
+
+Había que instalar al menos un Postgres. La pregunta era si también hacían falta Redis y Qdrant.
+
+| Opción | Servicios nuevos | Ventajas | Desventajas |
+|---|---|---|---|
+| **A. Solo Postgres con pgvector (RECOMENDACIÓN)** | 1 | Un solo servicio que instalar, respaldar y vigilar, y menos memoria en una VPS que ya tendrá EspoCRM y Chatwoot. La memoria del agente, la agrupación de mensajes y los vectores del RAG viven en la misma base. n8n tiene nodos nativos para la memoria y para pgvector. | El panel visual de pgvector es más pobre que el de Qdrant. Para millones de vectores rinde menos, pero una base de conocimiento de servicios es pequeña. |
+| B. Postgres + Redis + Qdrant | 3 | Igual que los flujos de referencia. Redis es muy rápido para la agrupación. Qdrant tiene panel propio y escala a colecciones grandes. | Tres servicios que mantener y respaldar, más memoria y más superficie de fallo. |
+
+Con la opción A, la agrupación de mensajes (nodos 7, 9 y 10) usa una tabla pequeña en Postgres, `buffer_mensajes`, en lugar de listas de Redis, con la misma lógica: guardar el texto, marcar el último `mensaje_id`, esperar, comparar y vaciar. Las tablas no se crean hasta que la dirección apruebe esta especificación.
+
+Si en el futuro el volumen lo exige, se puede pasar a Qdrant sin tocar al agente: solo cambia el nodo del vector store.
 
 ## 4. Configuración no secreta
 
@@ -98,10 +114,10 @@ flowchart TD
 | 5b | Describir | OpenAI (imagen) | Describe la imagen en una frase y le suma el texto que la acompañe. |
 | 5c | Texto de respaldo | Set | `[El cliente envió un archivo de tipo <tipo>]` más el texto que haya. |
 | 6 | Texto final | Set | Une las rutas en un único campo `texto_final`. |
-| 7 | Guardar en buffer | Redis | `RPUSH anfora:buffer:<conversacion_id>` con el texto y `SET anfora:ultimo:<conversacion_id> = <mensaje_id>`, ambos con expiración de 10 min. |
+| 7 | Guardar en buffer | Postgres (tabla `buffer_mensajes`) | Guarda el texto con `conversacion_id` y `mensaje_id`, y marca ese `mensaje_id` como el último de la conversación. Los registros caducan a los 10 min. |
 | 8 | Esperar ventana | Wait | `ventana_agrupacion_s` segundos. |
-| 9 | ¿Sigo siendo el último? | Redis + If | Lee `anfora:ultimo:<conversacion_id>`. Si no es mi `mensaje_id`, termina: otra ejecución responderá. Se compara **por ID, no por texto** (corrige E10). |
-| 10 | Leer y vaciar buffer | Redis | `LRANGE` y `DEL` del buffer; une los mensajes con saltos de línea. |
+| 9 | ¿Sigo siendo el último? | Postgres + If | Lee el último `mensaje_id` de la conversación. Si no es el mío, termina: otra ejecución responderá. Se compara **por ID, no por texto** (corrige E10). |
+| 10 | Leer y vaciar buffer | Postgres | Lee los textos pendientes de la conversación en orden, los borra y los une con saltos de línea. |
 | 11 | Agente único | AI Agent | Ver la sección 6. Error configurado como salida de error. |
 | 12 | Dividir respuesta | Code | Separa la salida del agente por la línea `---`, quita las partes vacías y deja como máximo 4. **Sin otro LLM** (mejora 3 del análisis). |
 | 13 | Enviar partes | Loop + HTTP Request + Wait | Por cada parte, `POST /api/v1/accounts/{cuenta_id}/conversations/{conversacion_id}/messages` con la credencial de Chatwoot; pausa de 1,5 s entre partes. El ID de cuenta sale de la configuración, no va escrito fijo (corrige E13). |
@@ -131,7 +147,13 @@ Configuración del workflow: zona horaria `America/Bogota`, workflow de error = 
 | `modalidad` | El modelo: `presencial` o `virtual` |
 | `resumen` | El modelo, en una o dos frases |
 
-Salida al modelo: `{ ok, mensaje }`. W2 busca el lead por teléfono en el CRM: si existe lo actualiza y si no lo crea, para evitar duplicados. [POR VALIDAR] Los endpoints y campos dependen de P1 y P7.
+Salida al modelo: `{ ok, mensaje }`.
+
+W2 en EspoCRM ([ficha del CRM](../../04-technology/crm/README.md)):
+1. `GET /api/v1/Lead` filtrando por `phoneNumber`.
+2. Si existe, `PUT /api/v1/Lead/{id}`; si no, `POST /api/v1/Lead`. Así se evitan duplicados.
+3. Los campos estándar son nombre, teléfono, `source`, `status` y `description`. Para edad, rango de ingresos, interés, ciudad, resultado, modalidad y el enlace a Chatwoot hacen falta campos personalizados. [POR VALIDAR] Hay que crearlos en EspoCRM con autorización explícita, y definir los valores de `source` y `status`.
+4. Si EspoCRM falla, devuelve `ok: false` al modelo y deja una nota privada en Chatwoot con los datos, para que no se pierda el lead.
 
 **`pasar_a_asesor`** → W3. El modelo la usa cuando el cliente pide hablar con una persona, cuando califica y la fase 2 de agendamiento aún no existe, cuando pregunta algo que el agente no debe responder, o cuando hay un problema.
 
@@ -157,11 +179,13 @@ persona encaja con una asesoría financiera personalizada y gratuita.
 # Triage (una pregunta a la vez)
 1. Nombre.
 2. Edad.
-3. Ingresos mensuales: menos de 3 millones, entre 3 y 7 millones o más de 7 millones.
+3. Si sus ingresos mensuales son de 5 millones o más, o menos de 5 millones.
 4. Qué le interesó para pedir la asesoría.
 5. Ciudad o municipio donde vive.
-Aplica las reglas de calificación: [INSERTAR las reglas aprobadas de
-CRITERIOS-CALIFICACION-LEADS.md cuando se resuelva el umbral de ingresos].
+Calificación:
+- 5 millones o más: CUMPLE.
+- Menos de 5 millones: NO CUMPLE.
+[POR VALIDAR: si el interés también descarta, según CRITERIOS-CALIFICACION-LEADS.md].
 
 # Cuando termines el triage
 - Usa la herramienta guardar_calificacion con todos los datos.
@@ -192,9 +216,9 @@ Workflow con Error Trigger. Envía el nombre del workflow, el nodo que falló, e
 
 | # | Caso | Resultado esperado |
 |---|---|---|
-| T1 | Lead con más de 7 millones de ingresos | Triage completo, `guardar_calificacion` con CUMPLE, pasa a asesor |
-| T2 | Lead con menos de 3 millones | Triage, `guardar_calificacion` con NO_CUMPLE, despedida amable |
-| T3 | Entre 3 y 7 millones con interés en "invertir" | Resultado según el umbral aprobado |
+| T1 | Lead con 5 millones o más | Triage completo, lead creado en EspoCRM con CUMPLE, pasa a asesor |
+| T2 | Lead con menos de 5 millones | Triage, lead creado en EspoCRM con NO_CUMPLE, despedida amable |
+| T3 | El mismo lead escribe otra vez | Se actualiza el lead existente en EspoCRM; no se duplica |
 | T4 | Pide hablar con una persona | Pasa a asesor de inmediato |
 | T5 | Envía un audio | Lo entiende y responde al contenido |
 | T6 | Envía una imagen | Responde con base en la descripción |
@@ -209,10 +233,11 @@ Workflow con Error Trigger. Envía el nombre del workflow, el nodo que falló, e
 
 | Pendiente | Bloquea | Referencia |
 |---|---|---|
-| Umbral de ingresos | Prompt (reglas) y T3 | [`CRITERIOS-CALIFICACION-LEADS.md`](../../02-business/commercial/CRITERIOS-CALIFICACION-LEADS.md) |
-| CRM: producto, API y campos | W2 | P1 y P7 |
+| ~~Umbral de ingresos~~ | Resuelto: mínimo 5 millones | [`CRITERIOS-CALIFICACION-LEADS.md`](../../02-business/commercial/CRITERIOS-CALIFICACION-LEADS.md) |
+| Si el interés también descarta | Prompt (reglas) | Mismo documento |
+| EspoCRM: versión, usuario API, campos personalizados y valores de `source` y `status` | W2 | [Ficha del CRM](../../04-technology/crm/README.md) |
 | Datos de Chatwoot (URL, cuenta, bandeja, equipo) y Agent Bot creado | W1 y W3 | P3 y sección 4 |
-| Postgres y Redis disponibles | W1 (memoria y agrupación) | Sección 3 |
+| Instalar Postgres con pgvector (D8 decidida, [`DEC-0005`](../../00-governance/decisions/DEC-0005-postgres-pgvector-para-el-agente.md)) y definir dónde (D1) | W1 (memoria y agrupación) | Sección 3.1 |
 | Nombre del asistente y nombre comercial | Prompt | — |
 | Aviso de tratamiento de datos | Prompt | P10 |
 | Revisión de cumplimiento sobre cómo se nombra el producto | Prompt | Análisis de referencia, sección 6 |

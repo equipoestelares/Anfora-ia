@@ -59,12 +59,12 @@ Indicado por la dirección el 2026-12-05:
 
 | # | Pregunta | Por qué importa |
 |---|---|---|
-| P1 | ¿Qué CRM es, qué versión, y tiene API para crear y actualizar leads? | Define cómo n8n registra el lead |
-| P2 | ¿Qué plan tiene la VPS (CPU, RAM, disco, sistema operativo)? ¿Usa Docker? | Chatwoot necesita bastante memoria. Hay que saber si cabe junto al CRM. |
+| P1 | ¿Qué CRM es, qué versión, y tiene API para crear y actualizar leads? | **Respondida en parte (2026-12-05):** EspoCRM autohospedado. Falta la versión y confirmar la API. Ver [`04-technology/crm/`](../../04-technology/crm/README.md) |
+| P2 | ¿Qué plan tiene la VPS (CPU, RAM, disco, sistema operativo)? ¿Usa Docker? | Chatwoot necesita bastante memoria. Hay que saber si cabe junto al CRM. **Dato nuevo (2026-12-05):** en la VPS no hay Postgres ni Redis. |
 | P3 | ¿Chatwoot y n8n ya existen en algún servidor, o se instalan desde cero? | Cambia el alcance del trabajo |
 | P4 | ¿Qué número de WhatsApp se usa? ¿La empresa tiene Meta Business verificado? | Necesario para conectar la API oficial |
 | P5 | ¿En qué plataformas está la pauta (Meta, Google…) y cómo llega el lead al WhatsApp? | Define cómo se rastrea la campaña de origen |
-| P6 | ¿Cuáles son las preguntas del triage y los criterios de calificación? | **Respondida en parte (2026-12-05):** mismos criterios del flujo de referencia, en [`CRITERIOS-CALIFICACION-LEADS.md`](../../02-business/commercial/CRITERIOS-CALIFICACION-LEADS.md). Falta definir el umbral de ingresos. |
+| P6 | ¿Cuáles son las preguntas del triage y los criterios de calificación? | **Respondida (2026-12-05):** criterios del flujo de referencia con un ingreso mínimo de 5 millones, en [`CRITERIOS-CALIFICACION-LEADS.md`](../../02-business/commercial/CRITERIOS-CALIFICACION-LEADS.md). Falta saber si el interés también descarta. |
 | P7 | ¿Qué campos y qué etapa debe tener el lead en el CRM? | Define el mapeo de datos |
 | P8 | ¿Quién atiende al lead después del triage, en qué horario y cómo se le avisa? | Define el traspaso de la IA a una persona |
 | P9 | ¿Qué hace la IA fuera de horario, con audios, imágenes o temas que no debe tratar? | Define las excepciones |
@@ -78,7 +78,8 @@ Indicado por la dirección el 2026-12-05:
 | D1 | Dónde se alojan Chatwoot y n8n | La misma VPS del CRM, o otra VPS | Sí: infraestructura |
 | D2 | Cómo se conecta WhatsApp | **Decidida:** API oficial de Meta | [`DEC-0003`](../../00-governance/decisions/DEC-0003-whatsapp-api-oficial-meta.md) |
 | D3 | Proveedor y modelo de IA | **Decidida:** OpenAI. El modelo concreto está pendiente | [`DEC-0004`](../../00-governance/decisions/DEC-0004-modelo-ia-openai.md) |
-| D4 | Criterios de triage y calificación | **Decidida en parte:** mismos criterios del flujo de referencia; falta el umbral de ingresos | No. Ver [`CRITERIOS-CALIFICACION-LEADS.md`](../../02-business/commercial/CRITERIOS-CALIFICACION-LEADS.md) |
+| D4 | Criterios de triage y calificación | **Decidida:** criterios del flujo de referencia con un mínimo de 5 millones | No. Ver [`CRITERIOS-CALIFICACION-LEADS.md`](../../02-business/commercial/CRITERIOS-CALIFICACION-LEADS.md) |
+| D8 | Bases de datos del agente (memoria, agrupación de mensajes y, en la fase 2, vectores para el RAG) | **Decidida:** un solo Postgres con pgvector, sin Redis ni Qdrant | [`DEC-0005`](../../00-governance/decisions/DEC-0005-postgres-pgvector-para-el-agente.md) |
 | D7 | Arquitectura de agentes | **Decidida (2026-12-05):** agente único con herramientas, sin orquestador | No: solo afecta a este proyecto |
 | D5 | Cuándo y cómo pasa el lead a una persona | Ver P8 | No |
 | D6 | Entorno de pruebas | Número y CRM de prueba, o pruebas controladas en PROD | Sí, si no hay DEV/TEST |
@@ -114,4 +115,4 @@ Indicado por la dirección el 2026-12-05:
 
 ## Escalamiento a DEC-XXXX
 
-Sí. D2 y D3 ya están registradas (`DEC-0003` y `DEC-0004`). D1 y D6 se registrarán cuando se tomen.
+Sí. D2, D3 y D8 ya están registradas (`DEC-0003`, `DEC-0004` y `DEC-0005`). D1 y D6 se registrarán cuando se tomen.

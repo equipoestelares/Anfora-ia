@@ -9,36 +9,33 @@ ultima_actualizacion: 2026-12-05
 
 # Criterios de calificación de leads
 
-> **POR VALIDAR.** La dirección indicó usar los mismos criterios del flujo de referencia. Siguen POR VALIDAR porque el dominio comercial todavía no tiene responsable definido (`KNOWLEDGE_GOVERNANCE.md`, sección 5.1) y porque hay una contradicción abierta en el umbral de ingresos (sección 3).
+> **POR VALIDAR.** La dirección indicó usar los criterios del flujo de referencia, con un ingreso mínimo de 5 millones. Siguen POR VALIDAR porque el dominio comercial todavía no tiene responsable definido (`KNOWLEDGE_GOVERNANCE.md`, sección 5.1).
 
 ## 1. Datos que se piden
 
 1. Nombre
 2. Edad
-3. Rango de ingresos mensuales: menos de 3 millones, entre 3 y 7 millones, o más de 7 millones (COP)
+3. Ingresos mensuales: menos de 5 millones, o 5 millones o más (COP)
 4. Interés: qué lo motivó a pedir la asesoría
 5. Ciudad o municipio de residencia
 
 ## 2. Reglas de calificación
 
-| Rango de ingresos | Regla | Resultado |
-|---|---|---|
-| Menos de 3 millones | — | **NO CUMPLE** |
-| Entre 3 y 7 millones | Si su interés principal es "invertir dinero" o algo similar | **NO CUMPLE** |
-| Entre 3 y 7 millones | Cualquier otro interés | **CUMPLE** |
-| Más de 7 millones | — | **CUMPLE** |
+**Ingreso mínimo: 5 millones de pesos mensuales** (indicado por la dirección el 2026-12-05).
+
+| Ingresos mensuales | Resultado |
+|---|---|
+| Menos de 5 millones | **NO CUMPLE** |
+| 5 millones o más | **CUMPLE** |
 
 - Si **no cumple**, se cierra la conversación con amabilidad y se le explica que por ahora el servicio no se ajusta a su situación.
-- Si **cumple**, se pasa al agendamiento de la asesoría gratuita.
+- Si **cumple**, se pasa a un asesor para la asesoría gratuita. El agendamiento automático es la fase 2.
 
-## 3. Contradicción abierta
+[POR VALIDAR] Si el interés también descarta. En el flujo de referencia, quien tenía entre 3 y 7 millones y quería "invertir dinero" quedaba descartado. Con el nuevo mínimo, no está definido si el interés sigue influyendo en el resultado.
 
-El flujo de referencia trae dos umbrales distintos:
+## 3. Historial del umbral
 
-- Las reglas de la sección 2 (3 a 7 millones, según el interés).
-- En otra parte del mismo prompt: "preferiblemente ingresos superiores a 5 millones".
-
-No se elige uno de forma arbitraria (`CLAUDE.md`, "Conflictos de información"). [POR VALIDAR] La dirección debe indicar cuál umbral vale.
+El flujo de referencia tenía dos umbrales que se contradecían: "3 a 7 millones, según el interés" y "preferiblemente más de 5 millones". La dirección resolvió la contradicción el 2026-12-05: **mínimo 5 millones**. Ambos umbrales anteriores quedan como **HISTÓRICO**.
 
 ## 4. Modalidad de la cita según la ubicación
 
