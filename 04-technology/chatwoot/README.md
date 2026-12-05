@@ -32,4 +32,4 @@ Bandeja de conversaciones de código abierto. Conecta el número de WhatsApp, de
 - **Etiquetas y atributos personalizados:** [POR VALIDAR]. Se definirán con los criterios de triage.
 
 ## Credenciales
-No se guardan aquí. Los tokens de API de Chatwoot viven solo en las credenciales de n8n.
+No se guardan aquí. El token de la API de Chatwoot se crea como credencial de n8n que envía el header `api_access_token` ([`DEC-0002`](../../00-governance/decisions/DEC-0002-secretos-como-credenciales-de-n8n.md)).

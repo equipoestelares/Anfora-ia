@@ -29,4 +29,6 @@ Orquesta las automatizaciones. En el PROJ-0001 recibe los mensajes de Chatwoot, 
 Fichas en [`04-technology/workflows/`](../workflows/) cuando estén estables (`WF-XXXX`). Patrón de nombres: [POR VALIDAR] ver `NAMING_STANDARD.md`.
 
 ## Credenciales
-Las claves de la IA, de Chatwoot y del CRM se guardan solo en el gestor de credenciales de n8n. Nunca van en este repositorio ni en exportaciones de workflows que se suban aquí.
+Regla vigente: [`DEC-0002`](../../00-governance/decisions/DEC-0002-secretos-como-credenciales-de-n8n.md). Todo token, API key o contraseña se crea como credencial de n8n. Nunca va dentro de un nodo, una expresión o un nodo de configuración, ni en este repositorio.
+
+Antes de exportar o compartir un workflow, quitar los datos fijados (*pinData*), porque pueden contener datos personales de contactos.

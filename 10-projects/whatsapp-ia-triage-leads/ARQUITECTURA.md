@@ -59,7 +59,7 @@ Los campos definitivos dependen de las preguntas P6 y P7. Mínimo técnico propu
 - **La IA no decide reglas de negocio.** Aplica los criterios aprobados. Si no sabe, pasa la conversación a una persona.
 - **Una persona puede intervenir siempre.** Cuando un asesor responde o la conversación se abre, el bot se detiene.
 - **Idempotencia.** Reintentar no debe crear leads duplicados: se busca por teléfono antes de crear.
-- **Secretos fuera del repositorio.** Las claves de la IA, de Chatwoot y del CRM viven solo en las credenciales de n8n o en variables de entorno del servidor. Este repositorio es público.
+- **Secretos solo como credenciales de n8n** ([`DEC-0002`](../../00-governance/decisions/DEC-0002-secretos-como-credenciales-de-n8n.md)). Las claves de la IA, de Chatwoot y del CRM nunca van dentro de un nodo ni en este repositorio, que es público.
 - **Trazabilidad.** Cada lead en el CRM enlaza a su conversación, y cada ejecución de n8n queda registrada.
 
 ## 5. Despliegue propuesto (depende de D1)
