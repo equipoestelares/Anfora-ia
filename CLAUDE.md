@@ -177,7 +177,14 @@ Los entornos explícitamente clasificados como DEV o TEST podrán tener reglas d
 
 ## Herramientas actuales conocidas
 
-[POR VALIDAR] Pendiente de listar las herramientas que usa Anfora (CRM, automatización, mensajería, documentos, correo, hosting, etc.).
+Indicadas por la dirección el 2026-12-05 (detalle en `04-technology/`):
+
+* **CRM** autohospedado en una **VPS de Hostinger**: POR VALIDAR (producto, versión y API sin documentar).
+* **Chatwoot**: PLANIFICADO, bandeja de WhatsApp.
+* **n8n**: PLANIFICADO, automatización y orquestación.
+* **WhatsApp con IA**: PLANIFICADO, ver `PROJ-0001`.
+
+[POR VALIDAR] Pendiente de listar el resto de herramientas (documentos, correo, hosting de otros servicios, etc.).
 
 No asumir configuraciones, credenciales, relaciones o flujos no documentados.
 

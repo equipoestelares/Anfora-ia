@@ -57,4 +57,6 @@ Cuando la decisión afecta a otros proyectos o a reglas generales, cae en un dom
 
 ## Proyectos registrados
 
-*(Ninguno todavía.)*
+| ID | Proyecto | Fase | Estado | Carpeta |
+|---|---|---|---|---|
+| `PROJ-0001` | WhatsApp con IA para triage de leads de pauta | EN ANÁLISIS | PLANIFICADO | [`whatsapp-ia-triage-leads/`](whatsapp-ia-triage-leads/README.md) |

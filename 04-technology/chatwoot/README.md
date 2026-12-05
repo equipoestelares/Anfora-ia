@@ -1,0 +1,35 @@
+---
+titulo: Chatwoot
+estado: PLANIFICADO
+ambito: Bandeja de conversaciones de WhatsApp
+dominio: tecnologia-seguridad
+fuente: "Indicación de la dirección, 2026-12-05"
+ultima_actualizacion: 2026-12-05
+---
+
+# Chatwoot
+
+## Para qué se usa
+Bandeja de conversaciones de código abierto. Conecta el número de WhatsApp, deja que el agente de IA (vía n8n) responda y permite que los asesores tomen la conversación cuando haga falta.
+
+## Proyectos que lo usan
+- [`PROJ-0001`](../../10-projects/whatsapp-ia-triage-leads/README.md): WhatsApp con IA para triage de leads.
+
+## Instalación
+| Dato | Valor |
+|---|---|
+| ¿Instalado? | No (PLANIFICADO) |
+| Servidor | [POR VALIDAR] decisión D1 del PROJ-0001 |
+| URL | [POR VALIDAR] |
+| Versión | [POR VALIDAR] |
+| Forma de despliegue | [RECOMENDACIÓN] Docker |
+| Administrador | [POR VALIDAR] |
+
+## Configuración relevante
+- **Buzones:** [POR VALIDAR] uno de WhatsApp (decisión D2 del PROJ-0001).
+- **Agent Bot o webhook hacia n8n:** [PLANIFICADO]
+- **Equipos y asesores:** [POR VALIDAR]
+- **Etiquetas y atributos personalizados:** [POR VALIDAR]. Se definirán con los criterios de triage.
+
+## Credenciales
+No se guardan aquí. Los tokens de API de Chatwoot viven solo en las credenciales de n8n.

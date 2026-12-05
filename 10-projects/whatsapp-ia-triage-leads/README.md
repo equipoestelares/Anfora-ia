@@ -1,0 +1,45 @@
+---
+id: PROJ-0001
+titulo: WhatsApp con IA para triage de leads de pauta
+estado: PLANIFICADO
+fase: EN ANÁLISIS
+dominio: tecnologia-seguridad
+ambito: Atender por WhatsApp con IA a los leads que llegan por pauta, hacerles un triage inicial y registrarlos en el CRM
+fuente: "Indicación de la dirección en sesión de trabajo, 2026-12-05"
+fecha_inicio: 2026-12-05
+ultima_actualizacion: 2026-12-05
+---
+
+# PROJ-0001: WhatsApp con IA para triage de leads de pauta
+
+## Qué es
+
+Un número de WhatsApp atendido por un agente de IA. Recibe a los leads que llegan desde la pauta publicitaria, les hace un **triage inicial** y los **registra en el CRM**.
+
+Componentes indicados por la dirección (PLANIFICADO):
+
+| Componente | Papel en el proyecto | Ficha |
+|---|---|---|
+| WhatsApp | Canal por el que escribe el lead | — |
+| Chatwoot | Bandeja de conversaciones: conecta WhatsApp y permite que una persona tome la conversación | [`04-technology/chatwoot/`](../../04-technology/chatwoot/README.md) |
+| n8n | Orquestación: recibe los mensajes, llama a la IA, aplica el triage y escribe en el CRM | [`04-technology/n8n/`](../../04-technology/n8n/README.md) |
+| Modelo de IA | Conduce la conversación y clasifica al lead | [POR VALIDAR] proveedor y modelo |
+| CRM autohospedado | Destino del registro del lead | [`04-technology/crm/`](../../04-technology/crm/README.md) |
+| VPS de Hostinger | Servidor donde está el CRM | [`04-technology/infrastructure/VPS-HOSTINGER.md`](../../04-technology/infrastructure/VPS-HOSTINGER.md) |
+
+## Misión del equipo en este proyecto
+
+El foco es **desarrollar tecnología de automatización** y **documentar todo el proyecto** en este repositorio. No se trabaja aquí la marca ni la comunicación.
+
+## Documentos del proyecto
+
+| Archivo | Contenido |
+|---|---|
+| [`ANALISIS-DEPENDENCIAS.md`](ANALISIS-DEPENDENCIAS.md) | Qué se sabe, qué falta y qué decisiones hacen falta. Obligatorio antes de diseñar. |
+| [`ARQUITECTURA.md`](ARQUITECTURA.md) | Propuesta de arquitectura y del flujo de triage. Es una RECOMENDACIÓN y todavía no está aprobada. |
+
+## Estado actual
+
+- **Fase:** EN ANÁLISIS.
+- **Siguiente paso:** resolver las preguntas abiertas de la sección 5 y las decisiones de la sección 6 del análisis de dependencias.
+- **Workflows:** ninguno creado todavía. Cuando un workflow de n8n quede estable, su ficha irá a `04-technology/workflows/` con un `WF-XXXX`.
