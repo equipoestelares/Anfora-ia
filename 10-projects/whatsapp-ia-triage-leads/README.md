@@ -2,7 +2,7 @@
 id: PROJ-0001
 titulo: WhatsApp con IA para triage de leads de pauta
 estado: PLANIFICADO
-fase: EN ANÁLISIS
+fase: EN DESARROLLO
 dominio: tecnologia-seguridad
 ambito: Atender por WhatsApp con IA a los leads que llegan por pauta, hacerles un triage inicial y registrarlos en el CRM
 fuente: "Indicación de la dirección en sesión de trabajo, 2026-12-05"
@@ -38,10 +38,12 @@ El foco es **desarrollar tecnología de automatización** y **documentar todo el
 | [`ANALISIS-DEPENDENCIAS.md`](ANALISIS-DEPENDENCIAS.md) | Qué se sabe, qué falta y qué decisiones hacen falta. Obligatorio antes de diseñar. |
 | [`ARQUITECTURA.md`](ARQUITECTURA.md) | Propuesta de arquitectura y del flujo de triage. Es una RECOMENDACIÓN y todavía no está aprobada. |
 | [`ESPECIFICACION-FLUJO-ATENCION.md`](ESPECIFICACION-FLUJO-ATENCION.md) | Diseño detallado de los workflows (nodos, herramientas, prompt, errores y pruebas). Es una RECOMENDACIÓN pendiente de aprobar antes de construir. |
+| [`WORKFLOWS-N8N.md`](WORKFLOWS-N8N.md) | Workflows de la versión 1 construidos en n8n (sin activar): inventario, cómo funcionan, dónde se pule el prompt, pasos para activar y pruebas. |
+| [`GUIA-CONFIGURACION.md`](GUIA-CONFIGURACION.md) | Pasos que hace el equipo en Chatwoot, EspoCRM, la VPS (Postgres) y las credenciales de n8n antes de construir. |
 | [`ANALISIS-FLUJOS-REFERENCIA.md`](ANALISIS-FLUJOS-REFERENCIA.md) | Revisión de tres flujos existentes de atención por WhatsApp: errores, mejoras y base propuesta. Es una RECOMENDACIÓN. |
 
 ## Estado actual
 
-- **Fase:** EN ANÁLISIS.
-- **Siguiente paso:** que la dirección revise la [especificación](ESPECIFICACION-FLUJO-ATENCION.md) y resuelva los pendientes de su sección 9.
-- **Workflows:** ninguno creado todavía. Cuando un workflow de n8n quede estable, su ficha irá a `04-technology/workflows/` con un `WF-XXXX`.
+- **Fase:** EN DESARROLLO.
+- **Siguiente paso:** activar y probar la versión 1 según [`WORKFLOWS-N8N.md`](WORKFLOWS-N8N.md), secciones 4 y 5.
+- **Workflows:** versión 1 construida en n8n el 2026-12-05, sin activar ([`WORKFLOWS-N8N.md`](WORKFLOWS-N8N.md)). Cuando quede estable, su ficha irá a `04-technology/workflows/` con un `WF-XXXX`.

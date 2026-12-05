@@ -31,7 +31,7 @@ ultima_actualizacion: 2026-12-05
 - Si **no cumple**, se cierra la conversación con amabilidad y se le explica que por ahora el servicio no se ajusta a su situación.
 - Si **cumple**, se pasa a un asesor para la asesoría gratuita. El agendamiento automático es la fase 2.
 
-[POR VALIDAR] Si el interés también descarta. En el flujo de referencia, quien tenía entre 3 y 7 millones y quería "invertir dinero" quedaba descartado. Con el nuevo mínimo, no está definido si el interés sigue influyendo en el resultado.
+**El interés no descarta** (dirección, 2026-12-05). Un lead que solo quiere invertir y tiene 5 millones o más **cumple**. El interés se registra para orientar al asesor. La regla del flujo de referencia que descartaba a quien quería "invertir dinero" queda como **HISTÓRICO**.
 
 ## 3. Historial del umbral
 

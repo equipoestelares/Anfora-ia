@@ -13,9 +13,9 @@ ultima_actualizacion: 2026-12-05
 | Servicio | Estado |
 |---|---|
 | CRM (EspoCRM) | Existe, según la dirección |
-| Chatwoot | Por decidir: decisión D1 del [`PROJ-0001`](../../10-projects/whatsapp-ia-triage-leads/ANALISIS-DEPENDENCIAS.md) |
-| n8n | Ya existe una instancia. [POR VALIDAR] Si corre en esta VPS o en otro servidor |
-| Postgres con pgvector (para el agente) | **No existe.** PLANIFICADO: instalarlo ([`DEC-0005`](../../00-governance/decisions/DEC-0005-postgres-pgvector-para-el-agente.md)). [POR VALIDAR] Si va en esta VPS (decisión D1) |
+| Chatwoot | **Instalado**, con la API de WhatsApp configurada (dirección, 2026-12-05) |
+| n8n | Ya existe y corre en esta VPS (dirección, 2026-12-05; [`DEC-0006`](../../00-governance/decisions/DEC-0006-servicios-en-la-misma-vps.md)) |
+| Postgres con pgvector (para el agente) | **Instalado** el 2026-12-05 con Easypanel: servicio `postgres-agentes`, imagen `pgvector/pgvector:0.8.7-pg18`, sin puerto externo ([`DEC-0005`](../../00-governance/decisions/DEC-0005-postgres-pgvector-para-el-agente.md)). Extensión `vector` 0.8.7 activada y verificada el 2026-12-05. [POR VALIDAR] Respaldos configurados |
 | Redis | No existe y no hace falta ([`DEC-0005`](../../00-governance/decisions/DEC-0005-postgres-pgvector-para-el-agente.md)) |
 
 Chatwoot trae su propio Postgres y Redis internos cuando se instala. Esos no se comparten con n8n.
@@ -26,7 +26,7 @@ Chatwoot trae su propio Postgres y Redis internos cuando se instala. Esos no se 
 | Plan | [POR VALIDAR] |
 | CPU / RAM / disco | [POR VALIDAR] |
 | Sistema operativo | [POR VALIDAR] |
-| Docker | [POR VALIDAR] |
+| Docker | Sí, administrado con **Easypanel** |
 | Proxy inverso y SSL | [POR VALIDAR] |
 | Dominios y subdominios | [POR VALIDAR] |
 | Copias de seguridad | [POR VALIDAR] |

@@ -42,11 +42,12 @@ Todas se crean en n8n. Ningún nodo lleva secretos.
 | Credencial | Tipo en n8n | Para qué | Quién la crea |
 |---|---|---|---|
 | `OpenAI Anfora` | OpenAI | Agente, transcripción de audio y descripción de imágenes | Dirección |
-| `Chatwoot API Anfora` | HTTP con plantilla de header: `api_access_token` | Responder, notas, etiquetas y cambio de estado | Dirección |
+| `Chatwoot API Anfora` | Header Auth: `api_access_token` (token del usuario técnico de Chatwoot) | Responder, notas, etiquetas y cambio de estado | Dirección |
 | `Postgres Anfora` | Postgres | Memoria del agente, agrupación de mensajes y, en la fase 2, vectores con pgvector ([`DEC-0005`](../../00-governance/decisions/DEC-0005-postgres-pgvector-para-el-agente.md)) | Dirección |
-| `CRM Anfora` | HTTP con plantilla de header: `X-Api-Key` | Buscar, crear y actualizar leads en EspoCRM | Dirección (API Key de un usuario de tipo API en EspoCRM) |
+| `Telegram Anfora` | Telegram | Alertas de error (W4) | Dirección |
+| `CRM Anfora` | Header Auth: `X-Api-Key` | Buscar, crear y actualizar leads en EspoCRM | Dirección (API Key de un usuario de tipo API en EspoCRM) |
 
-Postgres y Redis **no existen** en la VPS (dirección, 2026-12-05). Chatwoot trae su propio Postgres y Redis internos, que **no** se comparten con n8n.
+Postgres y Redis **no existen** en la VPS (dirección, 2026-12-05). Postgres con pgvector se instalará en la misma VPS. Chatwoot trae su propio Postgres y Redis internos, que **no** se comparten con n8n. Los pasos de instalación y de creación de credenciales están en la [guía de configuración](GUIA-CONFIGURACION.md).
 
 ### 3.1 Decisión D8: bases de datos del agente
 
@@ -168,7 +169,7 @@ W3 hace tres cosas: deja una nota privada con el motivo y el resumen, agrega la 
 
 ```text
 # Rol
-Eres [POR VALIDAR: nombre], asistente virtual de [POR VALIDAR: nombre comercial]
+Eres Laura, asistente virtual de Anfora Arquitectura Financiera
 por WhatsApp. Atiendes a personas que escribieron después de ver un anuncio.
 Hablas en español colombiano, cercano, claro y breve.
 
@@ -185,7 +186,7 @@ persona encaja con una asesoría financiera personalizada y gratuita.
 Calificación:
 - 5 millones o más: CUMPLE.
 - Menos de 5 millones: NO CUMPLE.
-[POR VALIDAR: si el interés también descarta, según CRITERIOS-CALIFICACION-LEADS.md].
+El interés no descarta: regístralo para orientar al asesor.
 
 # Cuando termines el triage
 - Usa la herramienta guardar_calificacion con todos los datos.
@@ -210,7 +211,7 @@ Calificación:
 
 ## 7. W4: alertas de error
 
-Workflow con Error Trigger. Envía el nombre del workflow, el nodo que falló, el mensaje de error y el enlace a la ejecución. [POR VALIDAR] Canal de aviso: correo, WhatsApp interno o Chatwoot. No incluye datos personales del lead, solo el ID de la conversación.
+Workflow con Error Trigger. Envía el nombre del workflow, el nodo que falló, el mensaje de error y el enlace a la ejecución. Canal de aviso: **Telegram** (dirección, 2026-12-05), con la credencial `Telegram Anfora` y el chat de alertas definido en la configuración. No incluye datos personales del lead, solo el ID de la conversación.
 
 ## 8. Casos de prueba (antes de pasar a PROD)
 
@@ -234,12 +235,12 @@ Workflow con Error Trigger. Envía el nombre del workflow, el nodo que falló, e
 | Pendiente | Bloquea | Referencia |
 |---|---|---|
 | ~~Umbral de ingresos~~ | Resuelto: mínimo 5 millones | [`CRITERIOS-CALIFICACION-LEADS.md`](../../02-business/commercial/CRITERIOS-CALIFICACION-LEADS.md) |
-| Si el interés también descarta | Prompt (reglas) | Mismo documento |
+| ~~Si el interés también descarta~~ | Resuelto: no descarta | Mismo documento |
 | EspoCRM: versión, usuario API, campos personalizados y valores de `source` y `status` | W2 | [Ficha del CRM](../../04-technology/crm/README.md) |
 | Datos de Chatwoot (URL, cuenta, bandeja, equipo) y Agent Bot creado | W1 y W3 | P3 y sección 4 |
 | Instalar Postgres con pgvector (D8 decidida, [`DEC-0005`](../../00-governance/decisions/DEC-0005-postgres-pgvector-para-el-agente.md)) y definir dónde (D1) | W1 (memoria y agrupación) | Sección 3.1 |
-| Nombre del asistente y nombre comercial | Prompt | — |
+| ~~Nombre del asistente y nombre comercial~~ | Resuelto: Laura, de Anfora Arquitectura Financiera | — |
 | Aviso de tratamiento de datos | Prompt | P10 |
 | Revisión de cumplimiento sobre cómo se nombra el producto | Prompt | Análisis de referencia, sección 6 |
-| Canal de alertas | W4 | Sección 7 |
+| ~~Canal de alertas~~ Telegram: falta crear el bot, la credencial `Telegram Anfora` y obtener el `chat_id` | W4 | Sección 7 y guía, sección 4.1 |
 | Aprobación de esta especificación y orden de construir | Todo | — |

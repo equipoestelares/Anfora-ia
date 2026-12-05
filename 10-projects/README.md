@@ -59,4 +59,4 @@ Cuando la decisión afecta a otros proyectos o a reglas generales, cae en un dom
 
 | ID | Proyecto | Fase | Estado | Carpeta |
 |---|---|---|---|---|
-| `PROJ-0001` | WhatsApp con IA para triage de leads de pauta | EN ANÁLISIS | PLANIFICADO | [`whatsapp-ia-triage-leads/`](whatsapp-ia-triage-leads/README.md) |
+| `PROJ-0001` | WhatsApp con IA para triage de leads de pauta | EN DESARROLLO | PLANIFICADO | [`whatsapp-ia-triage-leads/`](whatsapp-ia-triage-leads/README.md) |

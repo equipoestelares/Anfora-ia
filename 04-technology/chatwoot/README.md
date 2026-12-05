@@ -1,6 +1,6 @@
 ---
 titulo: Chatwoot
-estado: PLANIFICADO
+estado: POR VALIDAR
 ambito: Bandeja de conversaciones de WhatsApp
 dominio: tecnologia-seguridad
 fuente: "Indicación de la dirección, 2026-12-05"
@@ -18,18 +18,17 @@ Bandeja de conversaciones de código abierto. Conecta el número de WhatsApp, de
 ## Instalación
 | Dato | Valor |
 |---|---|
-| ¿Instalado? | No (PLANIFICADO) |
-| Servidor | [POR VALIDAR] decisión D1 del PROJ-0001 |
+| ¿Instalado? | **Sí**, con la API de WhatsApp configurada (dirección, 2026-12-05) |
+| Servidor | VPS de Hostinger |
 | URL | [POR VALIDAR] |
 | Versión | [POR VALIDAR] |
 | Forma de despliegue | [RECOMENDACIÓN] Docker |
 | Administrador | [POR VALIDAR] |
 
 ## Configuración relevante
-- **Buzones:** uno de WhatsApp conectado con la API oficial de Meta ([`DEC-0003`](../../00-governance/decisions/DEC-0003-whatsapp-api-oficial-meta.md)). [POR VALIDAR] Si ya existe.
-- **Agent Bot o webhook hacia n8n:** [PLANIFICADO]
-- **Equipos y asesores:** [POR VALIDAR]
-- **Etiquetas y atributos personalizados:** [POR VALIDAR]. Se definirán con los criterios de triage.
+- **Buzón de WhatsApp:** existe y está conectado con la API oficial de Meta ([`DEC-0003`](../../00-governance/decisions/DEC-0003-whatsapp-api-oficial-meta.md)).
+- **Creados el 2026-12-05:** el usuario técnico "Laura AV" (colaborador del buzón de WhatsApp), el equipo "Asesores" y la etiqueta `humano`.
+- **Agent Bot hacia n8n:** [PLANIFICADO] Se conecta después de construir el flujo. Pasos en la [guía de configuración](../../10-projects/whatsapp-ia-triage-leads/GUIA-CONFIGURACION.md), sección 1.
 
 ## Credenciales
 No se guardan aquí. El token de la API de Chatwoot se crea como credencial de n8n que envía el header `api_access_token` ([`DEC-0002`](../../00-governance/decisions/DEC-0002-secretos-como-credenciales-de-n8n.md)).

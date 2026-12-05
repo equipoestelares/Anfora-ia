@@ -27,12 +27,14 @@ Registra los leads y los clientes y les hace seguimiento. En el PROJ-0001 es don
 
 ## Integración propuesta con n8n (RECOMENDACIÓN)
 
+Pasos para configurarla en EspoCRM: [guía de configuración](../../10-projects/whatsapp-ia-triage-leads/GUIA-CONFIGURACION.md), sección 2.
+
 n8n no trae un nodo de EspoCRM, así que se usa el nodo HTTP Request contra la API REST.
 
 **Acceso**
 - Crear en EspoCRM un **usuario de tipo API** solo para n8n, con autenticación por API Key.
 - Darle un **rol con permisos mínimos**: leer, crear y editar la entidad Lead, y nada más.
-- La API Key se guarda como credencial de n8n `CRM Anfora`, con una plantilla que envía el header `X-Api-Key` ([`DEC-0002`](../../00-governance/decisions/DEC-0002-secretos-como-credenciales-de-n8n.md)).
+- La API Key se guarda como credencial de n8n `CRM Anfora` de tipo Header Auth, con el header `X-Api-Key` ([`DEC-0002`](../../00-governance/decisions/DEC-0002-secretos-como-credenciales-de-n8n.md)).
 
 **Operaciones**
 | Operación | Llamada |
