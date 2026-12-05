@@ -37,10 +37,11 @@ El foco es **desarrollar tecnología de automatización** y **documentar todo el
 |---|---|
 | [`ANALISIS-DEPENDENCIAS.md`](ANALISIS-DEPENDENCIAS.md) | Qué se sabe, qué falta y qué decisiones hacen falta. Obligatorio antes de diseñar. |
 | [`ARQUITECTURA.md`](ARQUITECTURA.md) | Propuesta de arquitectura y del flujo de triage. Es una RECOMENDACIÓN y todavía no está aprobada. |
+| [`ESPECIFICACION-FLUJO-ATENCION.md`](ESPECIFICACION-FLUJO-ATENCION.md) | Diseño detallado de los workflows (nodos, herramientas, prompt, errores y pruebas). Es una RECOMENDACIÓN pendiente de aprobar antes de construir. |
 | [`ANALISIS-FLUJOS-REFERENCIA.md`](ANALISIS-FLUJOS-REFERENCIA.md) | Revisión de tres flujos existentes de atención por WhatsApp: errores, mejoras y base propuesta. Es una RECOMENDACIÓN. |
 
 ## Estado actual
 
 - **Fase:** EN ANÁLISIS.
-- **Siguiente paso:** resolver las preguntas abiertas de la sección 5 y las decisiones de la sección 6 del análisis de dependencias.
+- **Siguiente paso:** que la dirección revise la [especificación](ESPECIFICACION-FLUJO-ATENCION.md) y resuelva los pendientes de su sección 9.
 - **Workflows:** ninguno creado todavía. Cuando un workflow de n8n quede estable, su ficha irá a `04-technology/workflows/` con un `WF-XXXX`.
