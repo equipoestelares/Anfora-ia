@@ -23,7 +23,7 @@ Componentes indicados por la dirección (PLANIFICADO):
 | WhatsApp | Canal por el que escribe el lead | — |
 | Chatwoot | Bandeja de conversaciones: conecta WhatsApp y permite que una persona tome la conversación | [`04-technology/chatwoot/`](../../04-technology/chatwoot/README.md) |
 | n8n | Orquestación: recibe los mensajes, llama a la IA, aplica el triage y escribe en el CRM | [`04-technology/n8n/`](../../04-technology/n8n/README.md) |
-| Modelo de IA | Conduce la conversación y clasifica al lead | [POR VALIDAR] proveedor y modelo |
+| Modelo de IA | Un agente único conduce la conversación, califica al lead y usa herramientas | OpenAI ([`DEC-0004`](../../00-governance/decisions/DEC-0004-modelo-ia-openai.md)); modelo concreto POR VALIDAR |
 | CRM autohospedado | Destino del registro del lead | [`04-technology/crm/`](../../04-technology/crm/README.md) |
 | VPS de Hostinger | Servidor donde está el CRM | [`04-technology/infrastructure/VPS-HOSTINGER.md`](../../04-technology/infrastructure/VPS-HOSTINGER.md) |
 

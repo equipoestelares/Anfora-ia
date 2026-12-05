@@ -64,7 +64,7 @@ Indicado por la dirección el 2026-12-05:
 | P3 | ¿Chatwoot y n8n ya existen en algún servidor, o se instalan desde cero? | Cambia el alcance del trabajo |
 | P4 | ¿Qué número de WhatsApp se usa? ¿La empresa tiene Meta Business verificado? | Necesario para conectar la API oficial |
 | P5 | ¿En qué plataformas está la pauta (Meta, Google…) y cómo llega el lead al WhatsApp? | Define cómo se rastrea la campaña de origen |
-| P6 | ¿Cuáles son las preguntas del triage y los criterios de calificación? | Es el corazón del agente. La IA no los define. |
+| P6 | ¿Cuáles son las preguntas del triage y los criterios de calificación? | **Respondida en parte (2026-12-05):** mismos criterios del flujo de referencia, en [`CRITERIOS-CALIFICACION-LEADS.md`](../../02-business/commercial/CRITERIOS-CALIFICACION-LEADS.md). Falta definir el umbral de ingresos. |
 | P7 | ¿Qué campos y qué etapa debe tener el lead en el CRM? | Define el mapeo de datos |
 | P8 | ¿Quién atiende al lead después del triage, en qué horario y cómo se le avisa? | Define el traspaso de la IA a una persona |
 | P9 | ¿Qué hace la IA fuera de horario, con audios, imágenes o temas que no debe tratar? | Define las excepciones |
@@ -76,9 +76,10 @@ Indicado por la dirección el 2026-12-05:
 | # | Decisión | Opciones | Escalar a DEC |
 |---|---|---|---|
 | D1 | Dónde se alojan Chatwoot y n8n | La misma VPS del CRM, o otra VPS | Sí: infraestructura |
-| D2 | Cómo se conecta WhatsApp | API oficial de WhatsApp Cloud (Meta), o un proveedor no oficial | Sí: riesgo de bloqueo del número |
-| D3 | Proveedor y modelo de IA | Por ejemplo OpenAI o Anthropic | Sí: datos personales salen a un tercero |
-| D4 | Criterios de triage y calificación | Los define el área comercial | No, salvo que afecten a otros proyectos |
+| D2 | Cómo se conecta WhatsApp | **Decidida:** API oficial de Meta | [`DEC-0003`](../../00-governance/decisions/DEC-0003-whatsapp-api-oficial-meta.md) |
+| D3 | Proveedor y modelo de IA | **Decidida:** OpenAI. El modelo concreto está pendiente | [`DEC-0004`](../../00-governance/decisions/DEC-0004-modelo-ia-openai.md) |
+| D4 | Criterios de triage y calificación | **Decidida en parte:** mismos criterios del flujo de referencia; falta el umbral de ingresos | No. Ver [`CRITERIOS-CALIFICACION-LEADS.md`](../../02-business/commercial/CRITERIOS-CALIFICACION-LEADS.md) |
+| D7 | Arquitectura de agentes | **Decidida (2026-12-05):** agente único con herramientas, sin orquestador | No: solo afecta a este proyecto |
 | D5 | Cuándo y cómo pasa el lead a una persona | Ver P8 | No |
 | D6 | Entorno de pruebas | Número y CRM de prueba, o pruebas controladas en PROD | Sí, si no hay DEV/TEST |
 
@@ -113,4 +114,4 @@ Indicado por la dirección el 2026-12-05:
 
 ## Escalamiento a DEC-XXXX
 
-Sí. Las decisiones D1, D2, D3 y D6 deben registrarse como `DEC-XXXX` cuando se tomen.
+Sí. D2 y D3 ya están registradas (`DEC-0003` y `DEC-0004`). D1 y D6 se registrarán cuando se tomen.

@@ -11,7 +11,13 @@ ultima_actualizacion: 2026-12-05
 
 # Arquitectura propuesta
 
-> **RECOMENDACIÓN.** Nada de este documento está aprobado. Las decisiones abiertas están en [`ANALISIS-DEPENDENCIAS.md`](ANALISIS-DEPENDENCIAS.md), sección 6.
+> **RECOMENDACIÓN.** Este documento todavía no está aprobado. Las decisiones abiertas están en [`ANALISIS-DEPENDENCIAS.md`](ANALISIS-DEPENDENCIAS.md), sección 6.
+>
+> **Decidido el 2026-12-05:**
+> - WhatsApp por la API oficial de Meta ([`DEC-0003`](../../00-governance/decisions/DEC-0003-whatsapp-api-oficial-meta.md)).
+> - Modelos de OpenAI ([`DEC-0004`](../../00-governance/decisions/DEC-0004-modelo-ia-openai.md)).
+> - **Un agente único con herramientas**, sin orquestador. Así se evitan el turno extra al cambiar de agente, las llamadas adicionales a la IA y los errores del orquestador vistos en el [análisis de flujos de referencia](ANALISIS-FLUJOS-REFERENCIA.md).
+> - Criterios de triage en [`CRITERIOS-CALIFICACION-LEADS.md`](../../02-business/commercial/CRITERIOS-CALIFICACION-LEADS.md).
 
 ## 1. Vista general
 
@@ -20,7 +26,7 @@ flowchart LR
     A[Anuncio de pauta] -->|clic a WhatsApp| B[WhatsApp del lead]
     B --> C[Chatwoot<br/>buzón WhatsApp]
     C -->|webhook / Agent Bot| D[n8n<br/>workflow de triage]
-    D <-->|conversación| E[Modelo de IA]
+    D <-->|conversación| E[Agente único<br/>modelo OpenAI]
     D -->|responder, etiquetar, asignar| C
     D -->|crear / actualizar lead| F[CRM autohospedado<br/>VPS Hostinger]
     C -->|traspaso| G[Asesor humano]

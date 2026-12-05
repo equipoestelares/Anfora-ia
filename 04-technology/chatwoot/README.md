@@ -26,7 +26,7 @@ Bandeja de conversaciones de código abierto. Conecta el número de WhatsApp, de
 | Administrador | [POR VALIDAR] |
 
 ## Configuración relevante
-- **Buzones:** [POR VALIDAR] uno de WhatsApp (decisión D2 del PROJ-0001).
+- **Buzones:** uno de WhatsApp conectado con la API oficial de Meta ([`DEC-0003`](../../00-governance/decisions/DEC-0003-whatsapp-api-oficial-meta.md)). [POR VALIDAR] Si ya existe.
 - **Agent Bot o webhook hacia n8n:** [PLANIFICADO]
 - **Equipos y asesores:** [POR VALIDAR]
 - **Etiquetas y atributos personalizados:** [POR VALIDAR]. Se definirán con los criterios de triage.
