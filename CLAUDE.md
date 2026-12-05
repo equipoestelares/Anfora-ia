@@ -30,7 +30,11 @@ Es la fuente versionada de conocimiento y configuración para construir una empr
 
 ## Alcance empresarial
 
-[POR VALIDAR] Pendiente de describir: qué entidades forman Anfora, si hay empresas hermanas, filiales o socios, y qué se comparte entre ellas.
+Ánfora es la marca de una agencia de consultores en protección que comercializan seguros de vida de **MetLife Colombia**. Ánfora no es la aseguradora: MetLife asume el riesgo y emite las pólizas. Resumen en `01-company/master-context/CONTEXTO_MAESTRO_EMPRESA.md`.
+
+[POR VALIDAR] Forma jurídica de Ánfora y de su relación con MetLife.
+
+Nunca presentar condiciones de producto como propias de Ánfora: rigen los clausulados de MetLife.
 
 Nunca asumir que una regla, proceso, condición o responsabilidad de una entidad o país aplica automáticamente a otro.
 
@@ -40,7 +44,7 @@ Nunca asumir que una regla, proceso, condición o responsabilidad de una entidad
 
 Actualmente existen operaciones en:
 
-* [POR VALIDAR] Países o sedes pendientes de documentar.
+* Colombia, con base declarada en Medellín (Antioquia). [POR VALIDAR] Cobertura en otras ciudades.
 
 Los mercados futuros se tratan como PLANIFICADOS mientras no exista confirmación de operación activa.
 
@@ -177,7 +181,9 @@ Los entornos explícitamente clasificados como DEV o TEST podrán tener reglas d
 
 ## Herramientas actuales conocidas
 
-[POR VALIDAR] Pendiente de listar las herramientas que usa Anfora (CRM, automatización, mensajería, documentos, correo, hosting, etc.).
+* [PLANIFICADO] Canales de marca: Instagram, Facebook y TikTok `@somos.anfora`, WhatsApp Business, correo y web en `somosanfora.co`. Ver `06-marketing/brand/ecosistema-digital.md`.
+* [POR VALIDAR] LISA (*Life Insurance Sales Application*), herramienta comercial de MetLife para consultores.
+* [POR VALIDAR] CRM, agenda, almacenamiento de documentos y automatización: pendientes de documentar.
 
 No asumir configuraciones, credenciales, relaciones o flujos no documentados.
 
