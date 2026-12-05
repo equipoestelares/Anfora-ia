@@ -1,0 +1,51 @@
+/* Estructura común de las piezas. Los colores y fuentes salen de assets/marca.css.
+   El tamaño y la zona segura los pone nueva_pieza.py en el <html> de cada pieza.
+   Pesos ajustados a Ánfora (marca/tipografia.md): títulos en Playfair Regular, énfasis en Playfair Italic,
+   texto en DM Sans Light, etiquetas en DM Sans Medium. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--color-fondo-claro)}
+body{width:var(--ancho);height:var(--alto);overflow:hidden;font-family:var(--fuente-texto);font-weight:300;color:var(--color-texto)}
+
+.lienzo{position:relative;width:var(--ancho);height:var(--alto);overflow:hidden;background:var(--color-fondo-claro)}
+.lienzo.oscuro{background:var(--color-principal);color:var(--color-blanco)}
+
+/* Caja de contenido: márgenes de la marca + zona segura (historias) */
+.contenido{position:absolute;
+  top:calc(var(--margen) + var(--seguro-arriba));bottom:calc(var(--margen) + var(--seguro-abajo));
+  left:var(--margen);right:var(--margen);display:flex;flex-direction:column;gap:32px}
+
+.etiqueta{font-family:var(--fuente-texto);font-weight:500;font-size:24px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-secundario)}
+.oscuro .etiqueta{color:var(--color-dorado)}
+.titulo{font-family:var(--fuente-titulos);font-weight:400;font-size:84px;line-height:1.08;letter-spacing:-.01em}
+.titulo.grande{font-size:104px}
+.bajada{font-size:32px;line-height:1.4;color:var(--color-texto-suave);max-width:900px}
+.oscuro .bajada{color:rgba(242,237,228,.88)}
+
+/* Énfasis: una sola palabra o frase por lámina, en Playfair Italic */
+.enfasis{color:var(--color-acento);font-style:italic}
+
+/* Tarjeta de dato */
+.tarjeta{background:var(--color-blanco);color:var(--color-texto);border-radius:var(--radio);padding:36px 44px;box-shadow:var(--sombra)}
+.tarjeta .que{font-family:var(--fuente-texto);font-weight:500;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-secundario)}
+.tarjeta .cuanto{font-family:var(--fuente-titulos);font-weight:400;font-size:72px;line-height:1;margin-top:12px}
+.tarjeta .nota{font-size:26px;margin-top:10px;color:var(--color-texto-suave)}
+
+/* Lista numerada de desarrollo (carrusel) */
+.puntos{list-style:none;display:flex;flex-direction:column;gap:24px}
+.puntos li{display:flex;gap:24px;align-items:flex-start;font-size:32px;line-height:1.35}
+.puntos .n{flex:none;width:56px;height:56px;border-radius:50%;background:var(--color-principal);color:var(--color-blanco);
+  font-family:var(--fuente-titulos);font-weight:400;font-size:28px;display:flex;align-items:center;justify-content:center}
+
+/* Contador de lámina (carrusel) */
+.contador{position:absolute;top:calc(var(--margen) + var(--seguro-arriba));right:var(--margen);font-family:var(--fuente-texto);font-weight:500;font-size:22px;letter-spacing:.12em;color:var(--color-texto-suave)}
+.oscuro .contador{color:rgba(242,237,228,.7)}
+
+/* Pie: descargo y logo, siempre abajo */
+.pie{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.descargo{flex:1;font-size:21px;line-height:1.35;color:var(--color-texto-suave)}
+.oscuro .descargo{color:rgba(242,237,228,.75)}
+.logo{flex:none;width:220px;min-height:60px}
+.logo img{width:100%;display:block}
+/* Aviso si falta el archivo del logo: no se entrega así */
+.logo.falta img{display:none}
+.logo.falta::after{content:'LOGO';display:flex;align-items:center;justify-content:center;height:80px;border:3px dashed currentColor;border-radius:12px;font-family:var(--fuente-texto);font-weight:500;font-size:24px;opacity:.6}

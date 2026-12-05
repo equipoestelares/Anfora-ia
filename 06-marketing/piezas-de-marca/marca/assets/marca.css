@@ -1,0 +1,25 @@
+/* Marca de Ánfora como variables CSS. Única fuente de estilo: cada pieza nueva copia este archivo.
+   Valores del manual de marca (06-marketing/brand/identidad-visual.md). Detalle y pendientes en ../paleta.md y ../tipografia.md. */
+@import url("fuentes/fonts.css");
+
+:root{
+  /* Colores (paleta.md) */
+  --color-principal:#0A0A0F;            /* Noche: fondo principal */
+  --color-secundario:#C4633A;           /* Terracota: etiquetas */
+  --color-acento:#C4633A;               /* Terracota: un solo énfasis por lámina */
+  --color-dorado:#D4A96A;               /* Dorado: detalles sobre Noche */
+  --color-ceniza:#9A9590;               /* Ceniza: neutro decorativo */
+  --color-texto:#0A0A0F;                /* Noche */
+  --color-texto-suave:rgba(10,10,15,.72); /* Noche al 72 % */
+  --color-fondo-claro:#F2EDE4;          /* Pergamino */
+  --color-blanco:#F2EDE4;               /* Pergamino: la marca no usa blanco puro */
+
+  /* Fuentes (tipografia.md). La primera es la de la marca; las otras son de respaldo. */
+  --fuente-titulos:'Playfair Display', Georgia, 'Times New Roman', serif;
+  --fuente-texto:'DM Sans', 'Segoe UI', Arial, sans-serif;
+
+  /* Retícula (formatos.md) */
+  --margen:72px;
+  --radio:28px;
+  --sombra:0 2px 4px rgba(10,10,15,.10), 0 12px 28px rgba(10,10,15,.14);
+}

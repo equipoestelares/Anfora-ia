@@ -35,7 +35,7 @@ La secuencia construye autoridad (valor), luego conexión (vida) y llega a la ve
 
 - **Temas de valor:** las 6 líneas de especialidad ([identidad de marca](../brand/identidad-de-marca.md)): blindaje patrimonial, retiro inteligente, legado familiar, inversión, blindaje empresarial y optimización tributaria. También los ángulos del [proceso comercial](../../02-business/processes/proceso-comercial.md): brecha pensional, educación de los hijos y protección del ingreso.
 - **Voz:** claro y directo, educativo sin condescender, con datos reales, sin alarmismo, sin jerga de seguros y sin mencionar a MetLife en el contenido de marca ([voz y tono](../brand/voz-y-tono.md)).
-- **Identidad:** plantillas en Canva con la paleta y las tipografías del manual. El curso sugiere máximo 3 colores y 2 fuentes; Ánfora ya tiene 5 colores y 2 familias definidas ([identidad visual](../brand/identidad-visual.md)).
+- **Identidad:** plantillas con la paleta y las tipografías del manual. El curso propone Canva. Las piezas también se pueden crear con Claude Code mediante el [kit de piezas de marca](../piezas-de-marca/LEEME.md). El curso sugiere máximo 3 colores y 2 fuentes; Ánfora ya tiene 5 colores y 2 familias definidas ([identidad visual](../brand/identidad-visual.md)).
 
 ## Cuidados con el contenido de valor `[RECOMENDACIÓN]`
 

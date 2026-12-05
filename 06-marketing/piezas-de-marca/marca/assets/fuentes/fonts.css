@@ -1,0 +1,5 @@
+/* Fuentes de Ánfora (tipografia.md): versiones variables de github.com/google/fonts,
+   licencia SIL Open Font License 1.1 (OFL-*.txt en esta carpeta). */
+@font-face{font-family:'Playfair Display';src:url('PlayfairDisplay.ttf') format('truetype');font-weight:400 900;font-style:normal}
+@font-face{font-family:'Playfair Display';src:url('PlayfairDisplay-Italic.ttf') format('truetype');font-weight:400 900;font-style:italic}
+@font-face{font-family:'DM Sans';src:url('DMSans.ttf') format('truetype');font-weight:100 1000;font-style:normal}
