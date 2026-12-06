@@ -59,4 +59,10 @@ Cuando la decisión afecta a otros proyectos o a reglas generales, cae en un dom
 
 | ID | Proyecto | Fase | Estado | Carpeta |
 |---|---|---|---|---|
+| `PROJ-0001` | ProspectaCRM: CRM de prospección y agenda | EN DESARROLLO | POR VALIDAR | [`prospecta-crm/`](prospecta-crm/ANALISIS-DEPENDENCIAS.md) |
 | `PROJ-0002` | WhatsApp con IA para triage de leads de pauta | EN DESARROLLO | PLANIFICADO | [`whatsapp-ia-triage-leads/`](whatsapp-ia-triage-leads/README.md) |
+
+### Ideas candidatas (sin ID asignado)
+
+- Presentaciones y resúmenes de propuesta estandarizados, generados con IA a partir de la consultoría (prioridad estratégica 3).
+- Asistente de contenido con la voz de Ánfora para el calendario semanal.

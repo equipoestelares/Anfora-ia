@@ -49,5 +49,7 @@ El flujo de referencia tenía dos umbrales que se contradecían: "3 a 7 millones
 
 ## 5. Pendiente de revisar con la dirección
 
+- **Diferencia con el perfil de cliente** ([`perfil-de-cliente.md`](perfil-de-cliente.md), traído desde `main` el 2026-12-06). Ese documento define umbrales por producto (Protección UniversalFlex: más de 10 millones; Accidentes Personales: más de 5 millones) y un rango de edad de 30 a 50 años, con un segmento de 35 a 45. Laura hoy aplica solo el mínimo de 5 millones, sin filtro de edad. No es una contradicción directa, pero no se elige una regla por cuenta propia (`CLAUDE.md`, "Conflictos de información"). [POR VALIDAR] Si el triage debe considerar la edad y el producto.
+
 - **Revisión cruzada de cumplimiento:** el flujo de referencia pedía no mencionar nunca la palabra "seguro". Antes de reutilizar ese enfoque hay que revisarlo (ver el [análisis](../../10-projects/whatsapp-ia-triage-leads/ANALISIS-FLUJOS-REFERENCIA.md), sección 6).
 - **Aviso de tratamiento de datos:** se piden la edad y los ingresos. Hace falta el texto de autorización (pregunta P10 del PROJ-0002).

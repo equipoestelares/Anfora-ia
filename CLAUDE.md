@@ -30,7 +30,11 @@ Es la fuente versionada de conocimiento y configuración para construir una empr
 
 ## Alcance empresarial
 
-[POR VALIDAR] Pendiente de describir: qué entidades forman Anfora, si hay empresas hermanas, filiales o socios, y qué se comparte entre ellas.
+Ánfora es la marca de una agencia de consultores en protección que comercializan seguros de vida de **MetLife Colombia**. Ánfora no es la aseguradora: MetLife asume el riesgo y emite las pólizas. Resumen en `01-company/master-context/CONTEXTO_MAESTRO_EMPRESA.md`.
+
+[POR VALIDAR] Forma jurídica de Ánfora y de su relación con MetLife.
+
+Nunca presentar condiciones de producto como propias de Ánfora: rigen los clausulados de MetLife.
 
 Nunca asumir que una regla, proceso, condición o responsabilidad de una entidad o país aplica automáticamente a otro.
 
@@ -40,7 +44,7 @@ Nunca asumir que una regla, proceso, condición o responsabilidad de una entidad
 
 Actualmente existen operaciones en:
 
-* [POR VALIDAR] Países o sedes pendientes de documentar.
+* Colombia, con base declarada en Medellín (Antioquia). [POR VALIDAR] Cobertura en otras ciudades.
 
 Los mercados futuros se tratan como PLANIFICADOS mientras no exista confirmación de operación activa.
 
@@ -177,14 +181,16 @@ Los entornos explícitamente clasificados como DEV o TEST podrán tener reglas d
 
 ## Herramientas actuales conocidas
 
-Indicadas por la dirección el 2026-12-05 (detalle en `04-technology/`):
+Indicadas por la dirección (detalle en `04-technology/`):
 
-* **CRM: EspoCRM** autohospedado en una **VPS de Hostinger**. Versión y API POR VALIDAR.
-* **Chatwoot**: PLANIFICADO, bandeja de WhatsApp.
-* **n8n**: PLANIFICADO, automatización y orquestación.
-* **WhatsApp con IA**: PLANIFICADO, ver `PROJ-0002`.
-
-[POR VALIDAR] Pendiente de listar el resto de herramientas (documentos, correo, hosting de otros servicios, etc.).
+* **CRM: EspoCRM** autohospedado en la VPS de Hostinger. [POR VALIDAR] Versión, API y relación con ProspectaCRM (`PROJ-0001`).
+* **Chatwoot**: instalado en la VPS; bandeja de WhatsApp con la API oficial de Meta (`DEC-0003`).
+* **n8n**: instalado en la VPS; automatización y orquestación.
+* **Postgres con pgvector**: instalado en la VPS para los agentes de IA (`DEC-0005`).
+* **WhatsApp con IA (Laura)**: en desarrollo, ver `PROJ-0002`.
+* [PLANIFICADO] Canales de marca: Instagram, Facebook y TikTok `@somos.anfora`, WhatsApp Business, correo y web en `somosanfora.co`. Ver `06-marketing/brand/ecosistema-digital.md`.
+* [POR VALIDAR] LISA (*Life Insurance Sales Application*), herramienta comercial de MetLife para consultores.
+* [POR VALIDAR] Agenda y almacenamiento de documentos: pendientes de documentar.
 
 No asumir configuraciones, credenciales, relaciones o flujos no documentados.
 
