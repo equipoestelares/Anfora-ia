@@ -87,6 +87,8 @@ Diferencias con la [especificación v0.2](ESPECIFICACION-FLUJO-ATENCION.md):
 
 ## 6. Pendientes conocidos
 
+- **Horarios de contacto (Ley 2300 de 2023):** según [`ecosistema-digital.md`](../../06-marketing/brand/ecosistema-digital.md), las respuestas y mensajes comerciales deben respetar los horarios legales: lunes a viernes de 7:00 a. m. a 7:00 p. m., sábados de 8:00 a. m. a 3:00 p. m., ni domingos ni festivos. Hoy Laura responde a cualquier hora. [POR VALIDAR] con criterio jurídico si una respuesta a un mensaje que el lead inició cuenta como contacto comercial, y si Laura debe responder fuera de horario con un mensaje fijo.
+
 - `Telegram Anfora` y el `chat_id` de alertas.
 - Conectar EspoCRM cuando estén los campos personalizados ([ficha del CRM](../../04-technology/crm/README.md)).
 - Aviso de tratamiento de datos en el prompt (P10) y revisión de cumplimiento.
