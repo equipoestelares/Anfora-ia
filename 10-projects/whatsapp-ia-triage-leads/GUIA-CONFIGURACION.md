@@ -36,12 +36,11 @@ ultima_actualizacion: 2026-12-05
    - Entrar con ese usuario a **Perfil → Configuración del perfil → Token de acceso** y copiar el token.
    - Ese token se pega **solo** en la credencial de n8n `Chatwoot API Anfora` (sección 4).
    - Usar un usuario propio y no el de una persona sirve para dos cosas: que los mensajes de la IA se distingan, y que el token se pueda revocar sin afectar a nadie.
-4. **Agent Bot.** Se hace **después** de construir W1, porque necesita la URL del webhook de n8n:
-   - En **Configuración → Bots**, crear un bot "Asistente IA Anfora" con la URL del webhook de producción de W1.
-   - En la bandeja de WhatsApp → **Configuración → Bot**, elegir ese bot.
-   - Desde ese momento las conversaciones nuevas entran en estado **pendiente** y las atiende la IA hasta que pasan a **abierta**.
+4. **Webhook de la cuenta hacia n8n.** Se hace **después** de publicar W1, porque necesita la URL del webhook de n8n. Por decisión de la dirección (2026-12-06) se usa el webhook de la cuenta y no el Agent Bot, porque se dispara con cada mensaje, sin importar el estado de la conversación:
+   - En **Configuración → Integraciones → Webhooks → Agregar**, poner la URL de producción de W1 y marcar el evento **Mensaje creado** (*Message created*).
+   - Si antes se conectó un Agent Bot a la bandeja, desconectarlo, para que no queden conversaciones en espera del bot.
 
-> **Atención:** al conectar el Agent Bot, **toda** conversación nueva de esa bandeja pasa por la IA. Antes de conectarlo a la bandeja real conviene probar con una bandeja o un número de prueba (decisión D6).
+> **Atención:** desde que se conecta el webhook, Laura responde **todos** los mensajes de la bandeja, salvo en las conversaciones con la etiqueta `humano`. Antes de conectarlo, hay que poner la etiqueta `humano` a las conversaciones que ya atiende el equipo, y probar con números internos (decisión D6).
 
 ## 2. EspoCRM
 

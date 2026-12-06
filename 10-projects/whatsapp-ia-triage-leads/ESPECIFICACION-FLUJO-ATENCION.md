@@ -106,10 +106,10 @@ flowchart TD
 
 | # | Nodo | Tipo n8n | Qué hace |
 |---|---|---|---|
-| 1 | Webhook | Webhook (POST) | Recibe el evento del Agent Bot de Chatwoot. La opción *Only run if* deja pasar solo `event = message_created`, `message_type = incoming` y `private = false`; el resto no crea ejecución. La ruta es aleatoria y no se publica en el repositorio. |
+| 1 | Webhook | Webhook (POST) | Recibe el evento del webhook de la cuenta de Chatwoot (decisión 2026-12-06: se dispara en cualquier estado de la conversación). La opción *Only run if* deja pasar solo `event = message_created`, `message_type = incoming` y `private = false`; el resto no crea ejecución. La ruta es aleatoria y no se publica en el repositorio. |
 | 2 | Configuración | Set | Datos de la sección 4. |
 | 3 | Normalizar mensaje | Set | Extrae `cuenta_id`, `bandeja_id`, `conversacion_id`, `mensaje_id`, `contacto_id`, `telefono`, `nombre_perfil`, `texto`, `adjunto_tipo`, `adjunto_url`, `estado_conversacion` y `etiquetas`, con valores por defecto si falta algo. |
-| 4 | ¿Le toca a la IA? | Filter | Pasa solo si `cuenta_id` y `bandeja_id` coinciden con la configuración, si `estado_conversacion = pending` (la conversación es del bot) y si `etiquetas` no incluye `humano`. |
+| 4 | ¿Le toca a la IA? | Filter | Pasa solo si `cuenta_id` y `bandeja_id` coinciden con la configuración y si `etiquetas` no incluye `humano`. No revisa el estado de la conversación (dirección, 2026-12-06). |
 | 5 | Tipo de mensaje | Switch | Rutas: audio, imagen, otro adjunto y texto. **Siempre hay salida de respaldo** (corrige el error E9 de la referencia). |
 | 5a | Transcribir | OpenAI (audio) | Descarga el audio y lo transcribe. |
 | 5b | Describir | OpenAI (imagen) | Describe la imagen en una frase y le suma el texto que la acompañe. |
@@ -237,7 +237,7 @@ Workflow con Error Trigger. Envía el nombre del workflow, el nodo que falló, e
 | ~~Umbral de ingresos~~ | Resuelto: mínimo 5 millones | [`CRITERIOS-CALIFICACION-LEADS.md`](../../02-business/commercial/CRITERIOS-CALIFICACION-LEADS.md) |
 | ~~Si el interés también descarta~~ | Resuelto: no descarta | Mismo documento |
 | EspoCRM: versión, usuario API, campos personalizados y valores de `source` y `status` | W2 | [Ficha del CRM](../../04-technology/crm/README.md) |
-| Datos de Chatwoot (URL, cuenta, bandeja, equipo) y Agent Bot creado | W1 y W3 | P3 y sección 4 |
+| ~~Datos de Chatwoot (URL, cuenta, bandeja, equipo)~~ Resuelto. Falta conectar el webhook de la cuenta | W1 | [`WORKFLOWS-N8N.md`](WORKFLOWS-N8N.md), sección 4 |
 | Instalar Postgres con pgvector (D8 decidida, [`DEC-0005`](../../00-governance/decisions/DEC-0005-postgres-pgvector-para-el-agente.md)) y definir dónde (D1) | W1 (memoria y agrupación) | Sección 3.1 |
 | ~~Nombre del asistente y nombre comercial~~ | Resuelto: Laura, de Anfora Arquitectura Financiera | — |
 | Aviso de tratamiento de datos | Prompt | P10 |

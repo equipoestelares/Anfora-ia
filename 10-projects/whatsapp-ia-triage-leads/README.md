@@ -38,6 +38,7 @@ El foco es **desarrollar tecnología de automatización** y **documentar todo el
 | [`ANALISIS-DEPENDENCIAS.md`](ANALISIS-DEPENDENCIAS.md) | Qué se sabe, qué falta y qué decisiones hacen falta. Obligatorio antes de diseñar. |
 | [`ARQUITECTURA.md`](ARQUITECTURA.md) | Propuesta de arquitectura y del flujo de triage. Es una RECOMENDACIÓN y todavía no está aprobada. |
 | [`ESPECIFICACION-FLUJO-ATENCION.md`](ESPECIFICACION-FLUJO-ATENCION.md) | Diseño detallado de los workflows (nodos, herramientas, prompt, errores y pruebas). Es una RECOMENDACIÓN pendiente de aprobar antes de construir. |
+| [`DISENO-RAG.md`](DISENO-RAG.md) | Diseño del RAG de Laura: base de conocimiento en GitHub, carga en pgvector, actualización y consulta. Es una RECOMENDACIÓN con decisiones pendientes. |
 | [`WORKFLOWS-N8N.md`](WORKFLOWS-N8N.md) | Workflows de la versión 1 construidos en n8n (sin activar): inventario, cómo funcionan, dónde se pule el prompt, pasos para activar y pruebas. |
 | [`GUIA-CONFIGURACION.md`](GUIA-CONFIGURACION.md) | Pasos que hace el equipo en Chatwoot, EspoCRM, la VPS (Postgres) y las credenciales de n8n antes de construir. |
 | [`ANALISIS-FLUJOS-REFERENCIA.md`](ANALISIS-FLUJOS-REFERENCIA.md) | Revisión de tres flujos existentes de atención por WhatsApp: errores, mejoras y base propuesta. Es una RECOMENDACIÓN. |
