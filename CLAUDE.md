@@ -181,9 +181,16 @@ Los entornos explícitamente clasificados como DEV o TEST podrán tener reglas d
 
 ## Herramientas actuales conocidas
 
+Indicadas por la dirección (detalle en `04-technology/`):
+
+* **CRM: EspoCRM** autohospedado en la VPS de Hostinger. [POR VALIDAR] Versión, API y relación con ProspectaCRM (`PROJ-0001`).
+* **Chatwoot**: instalado en la VPS; bandeja de WhatsApp con la API oficial de Meta (`DEC-0003`).
+* **n8n**: instalado en la VPS; automatización y orquestación.
+* **Postgres con pgvector**: instalado en la VPS para los agentes de IA (`DEC-0005`).
+* **WhatsApp con IA (Laura)**: en desarrollo, ver `PROJ-0002`.
 * [PLANIFICADO] Canales de marca: Instagram, Facebook y TikTok `@somos.anfora`, WhatsApp Business, correo y web en `somosanfora.co`. Ver `06-marketing/brand/ecosistema-digital.md`.
 * [POR VALIDAR] LISA (*Life Insurance Sales Application*), herramienta comercial de MetLife para consultores.
-* [POR VALIDAR] CRM, agenda, almacenamiento de documentos y automatización: pendientes de documentar.
+* [POR VALIDAR] Agenda y almacenamiento de documentos: pendientes de documentar.
 
 No asumir configuraciones, credenciales, relaciones o flujos no documentados.
 

@@ -17,6 +17,7 @@ ultima_actualizacion: 2026-12-05
 | `SRC-XXXX` | Fuente | `90-sources/SOURCES_INDEX.md` y, si aplica, `90-sources/<estado>/SRC-XXXX-titulo.md` |
 | `PROJ-XXXX` | Proyecto | `10-projects/<slug>/` |
 | `WF-XXXX` | Workflow o automatización | `04-technology/workflows/WF-XXXX-titulo.md` |
+| `KB-XXXX` | Documento de la base de conocimiento de Laura (`DEC-0007`) | `09-ai/knowledge-base/<tema>/<titulo>.md` |
 
 Reglas comunes:
 
