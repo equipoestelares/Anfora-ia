@@ -1,10 +1,10 @@
 ---
-id: PROJ-0001
+id: PROJ-0002
 titulo: Especificación del flujo de atención inicial por WhatsApp
 estado: RECOMENDACIÓN
 fase: EN DISEÑO
 dominio: tecnologia-seguridad
-ambito: Diseño detallado de los workflows de n8n del PROJ-0001, para aprobar antes de construir
+ambito: Diseño detallado de los workflows de n8n del PROJ-0002, para aprobar antes de construir
 fuente: "Diseño de Claude Code, 2026-12-05, basado en DEC-0002, DEC-0003, DEC-0004, la decisión D7 (agente único) y ANALISIS-FLUJOS-REFERENCIA.md"
 ultima_actualizacion: 2026-12-05
 version: "0.2"
@@ -26,14 +26,14 @@ version: "0.2"
 
 ## 2. Workflows
 
-Nombres propuestos con el patrón `PROJ-0001 | <componente> | <entorno>`. [POR VALIDAR] El patrón definitivo en `NAMING_STANDARD.md`.
+Nombres propuestos con el patrón `PROJ-0002 | <componente> | <entorno>`. [POR VALIDAR] El patrón definitivo en `NAMING_STANDARD.md`.
 
 | # | Workflow | Tipo | Función |
 |---|---|---|---|
-| W1 | `PROJ-0001 \| Atención WhatsApp \| DEV` | Webhook | Flujo principal: recibe, agrupa, llama al agente y responde |
-| W2 | `PROJ-0001 \| Herramienta guardar calificación \| DEV` | Subflujo | Guarda o actualiza el lead y su calificación en el CRM |
-| W3 | `PROJ-0001 \| Herramienta pasar a asesor \| DEV` | Subflujo | Nota privada, etiqueta y apertura de la conversación para asesores |
-| W4 | `PROJ-0001 \| Alertas de error \| DEV` | Error workflow | Avisa cuando falla cualquiera de los anteriores |
+| W1 | `PROJ-0002 \| Atención WhatsApp \| DEV` | Webhook | Flujo principal: recibe, agrupa, llama al agente y responde |
+| W2 | `PROJ-0002 \| Herramienta guardar calificación \| DEV` | Subflujo | Guarda o actualiza el lead y su calificación en el CRM |
+| W3 | `PROJ-0002 \| Herramienta pasar a asesor \| DEV` | Subflujo | Nota privada, etiqueta y apertura de la conversación para asesores |
+| W4 | `PROJ-0002 \| Alertas de error \| DEV` | Error workflow | Avisa cuando falla cualquiera de los anteriores |
 
 ## 3. Credenciales (DEC-0002)
 

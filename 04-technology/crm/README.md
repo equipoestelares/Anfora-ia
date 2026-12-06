@@ -10,10 +10,10 @@ ultima_actualizacion: 2026-12-05
 # CRM — EspoCRM
 
 ## Para qué se usa
-Registra los leads y los clientes y les hace seguimiento. En el PROJ-0001 es donde se guarda cada lead después del triage.
+Registra los leads y los clientes y les hace seguimiento. En el PROJ-0002 es donde se guarda cada lead después del triage.
 
 ## Proyectos que lo usan
-- [`PROJ-0001`](../../10-projects/whatsapp-ia-triage-leads/README.md): WhatsApp con IA para triage de leads.
+- [`PROJ-0002`](../../10-projects/whatsapp-ia-triage-leads/README.md): WhatsApp con IA para triage de leads.
 
 ## Datos conocidos
 | Dato | Valor |

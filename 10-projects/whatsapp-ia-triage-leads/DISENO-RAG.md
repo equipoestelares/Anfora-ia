@@ -1,5 +1,5 @@
 ---
-id: PROJ-0001
+id: PROJ-0002
 titulo: Diseño del RAG de Laura y de la base de conocimiento
 estado: CONFIRMADO
 fase: EN DESARROLLO
@@ -11,7 +11,7 @@ ultima_actualizacion: 2026-12-06
 
 # Diseño del RAG de Laura
 
-> **Aprobado por la dirección el 2026-12-06** ([`DEC-0007`](../../00-governance/decisions/DEC-0007-rag-desde-github.md)): R1 a R6. En R3, el equipo escribe y la dirección aprueba. **Construido el 2026-12-06, sin activar**: tablas, workflow Sincronizar KB y herramienta `consultar_informacion` (borrador). Estado y pasos para activar en [`WORKFLOWS-N8N.md`](WORKFLOWS-N8N.md), sección 2.1.
+> **Aprobado por la dirección el 2026-12-06** ([`DEC-0007`](../../00-governance/decisions/DEC-0007-rag-desde-github.md)): R1 a R6. En R3, el equipo escribe y la dirección aprueba. **Construido y publicado el 2026-12-06**: tablas, workflow Sincronizar KB y herramienta `consultar_informacion` en Laura. El repositorio sigue público por ahora; la credencial de GitHub y el paso a privado se harán después de cargar la base de conocimiento. Estado y pasos para activar en [`WORKFLOWS-N8N.md`](WORKFLOWS-N8N.md), sección 2.1.
 
 ## 1. Objetivo
 

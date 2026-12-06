@@ -1,5 +1,5 @@
 ---
-id: PROJ-0001
+id: PROJ-0002
 titulo: WhatsApp con IA para triage de leads de pauta
 estado: PLANIFICADO
 fase: EN ANÁLISIS
@@ -10,7 +10,7 @@ fecha_inicio: 2026-12-05
 ultima_actualizacion: 2026-12-05
 ---
 
-# PROJ-0001: Análisis de dependencias
+# PROJ-0002: Análisis de dependencias
 
 ## 0. Resumen
 

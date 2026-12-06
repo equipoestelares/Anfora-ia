@@ -3,7 +3,7 @@ id: DEC-0007
 titulo: La base de conocimiento de Laura vive en GitHub y se sincroniza a pgvector desde main
 estado: CONFIRMADO
 fecha: 2026-12-06
-ambito: Base de conocimiento y RAG de los agentes de IA (PROJ-0001 y siguientes)
+ambito: Base de conocimiento y RAG de los agentes de IA (PROJ-0002 y siguientes)
 dominio: tecnologia-seguridad
 alto_impacto: false
 revision_cruzada: no-aplica

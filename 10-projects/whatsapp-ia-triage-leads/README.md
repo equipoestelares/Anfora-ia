@@ -1,5 +1,5 @@
 ---
-id: PROJ-0001
+id: PROJ-0002
 titulo: WhatsApp con IA para triage de leads de pauta
 estado: PLANIFICADO
 fase: EN DESARROLLO
@@ -10,7 +10,9 @@ fecha_inicio: 2026-12-05
 ultima_actualizacion: 2026-12-05
 ---
 
-# PROJ-0001: WhatsApp con IA para triage de leads de pauta
+# PROJ-0002: WhatsApp con IA para triage de leads de pauta
+
+> **Renumerado el 2026-12-06:** este proyecto nació como `PROJ-0001`, pero ese número ya era de ProspectaCRM en `main`, registrado 20 minutos antes. La dirección aprobó pasarlo a `PROJ-0002`. La rama de trabajo conserva su nombre histórico, `proj-0001-whatsapp-ia-triage`.
 
 ## Qué es
 

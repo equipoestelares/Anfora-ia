@@ -1,10 +1,10 @@
 ---
-id: PROJ-0001
+id: PROJ-0002
 titulo: Workflows de n8n construidos (versión 1)
 estado: PLANIFICADO
 fase: EN DESARROLLO
 dominio: tecnologia-seguridad
-ambito: Inventario y funcionamiento de los workflows del PROJ-0001 en n8n (DEV, sin activar)
+ambito: Inventario y funcionamiento de los workflows del PROJ-0002 en n8n (DEV, sin activar)
 fuente: "Construidos por Claude Code el 2026-12-05 con orden explícita de la dirección"
 ultima_actualizacion: 2026-12-05
 ---
@@ -21,12 +21,12 @@ ultima_actualizacion: 2026-12-05
 
 | Workflow en n8n | ID | Tipo | Función |
 |---|---|---|---|
-| `PROJ-0001 \| Atención WhatsApp \| DEV` | `1NiAtHKxidjEoC9b` | Webhook | Flujo principal: recibe, entiende, agrupa y responde con Laura |
-| `PROJ-0001 \| Herramienta registrar triage \| DEV` | `9TuyGVolMB0x0XRc` | Subflujo (herramienta) | Deja el triage como nota privada en la conversación |
-| `PROJ-0001 \| Herramienta pasar a asesor \| DEV` | `wGEHYZGjUv0mxPIs` | Subflujo (herramienta) | Nota privada, asigna al equipo Asesores, agrega la etiqueta `humano` y abre la conversación |
-| `PROJ-0001 \| Alertas de error \| DEV` | `Z3szo9YnOHH23JHx` | Error workflow | Avisa en Telegram cuando algo falla |
-| `PROJ-0001 \| Preparación Postgres \| DEV` | `eblKdRC3zBnFr3W4` | Manual | Crea las tablas `buffer_mensajes`, `kb_fragmentos` y `kb_documentos`. Ejecutado con éxito |
-| `PROJ-0001 \| Sincronizar KB \| DEV` | `bNz4HzdcWLbaaGmF` | Aviso de GitHub + nocturno + manual | Copia la base de conocimiento de `main` a pgvector ([`DISENO-RAG.md`](DISENO-RAG.md)). **Sin publicar** |
+| `PROJ-0002 \| Atención WhatsApp \| DEV` | `1NiAtHKxidjEoC9b` | Webhook | Flujo principal: recibe, entiende, agrupa y responde con Laura |
+| `PROJ-0002 \| Herramienta registrar triage \| DEV` | `9TuyGVolMB0x0XRc` | Subflujo (herramienta) | Deja el triage como nota privada en la conversación |
+| `PROJ-0002 \| Herramienta pasar a asesor \| DEV` | `wGEHYZGjUv0mxPIs` | Subflujo (herramienta) | Nota privada, asigna al equipo Asesores, agrega la etiqueta `humano` y abre la conversación |
+| `PROJ-0002 \| Alertas de error \| DEV` | `Z3szo9YnOHH23JHx` | Error workflow | Avisa en Telegram cuando algo falla |
+| `PROJ-0002 \| Preparación Postgres \| DEV` | `eblKdRC3zBnFr3W4` | Manual | Crea las tablas `buffer_mensajes`, `kb_fragmentos` y `kb_documentos`. Ejecutado con éxito |
+| `PROJ-0002 \| Sincronizar KB \| DEV` | `bNz4HzdcWLbaaGmF` | Aviso de GitHub + nocturno + manual | Copia la base de conocimiento de `main` a pgvector ([`DISENO-RAG.md`](DISENO-RAG.md)). **Publicado** |
 
 Credenciales usadas (solo los nombres): `Chatwoot API Anfora`, `OpenAI Anfora`, `Postgres Anfora` y `Telegram Anfora` (esta última aún no existe).
 
@@ -46,12 +46,12 @@ Diferencias con la [especificación v0.2](ESPECIFICACION-FLUJO-ATENCION.md):
 - La herramienta se llama `registrar_triage` y por ahora deja una nota en Chatwoot, en lugar de guardar en EspoCRM.
 - El modelo quedó en `gpt-5.4-mini`.
 
-## 2.1 Base de conocimiento (RAG): construida el 2026-12-06, sin activar
+## 2.1 Base de conocimiento (RAG): construida y publicada el 2026-12-06
 
-- **Sincronizar KB:** construido y probado en modo manual. Leyó GitHub y Postgres sin errores; en `main` todavía no hay documentos de la base de conocimiento. **Sin publicar**, por indicación de la dirección.
-- **Herramienta `consultar_informacion`** (búsqueda en `kb_fragmentos`, 4 resultados) y sección "Dudas sobre Anfora" en el prompt de Laura: agregadas al workflow principal como **borrador sin publicar**. La versión en vivo de Laura todavía no la tiene.
+- **Sincronizar KB:** construido, probado y **publicado** el 2026-12-06. La revisión nocturna (3:00) y el aviso de GitHub ya están activos. En `main` todavía no hay documentos de la base de conocimiento.
+- **Herramienta `consultar_informacion`** (búsqueda en `kb_fragmentos`, 4 resultados) y sección "Dudas sobre Anfora" en el prompt de Laura: **publicadas** el 2026-12-06. Mientras la base esté vacía, Laura remite al asesor.
 - **Para activarlo:**
-  1. Publicar el borrador del workflow principal y el workflow Sincronizar KB.
+  1. ~~Publicar el workflow principal y Sincronizar KB~~ (hecho el 2026-12-06).
   2. Crear en GitHub el aviso: **Settings → Webhooks**, con la URL de producción de Sincronizar KB y el evento *push*.
   3. Escribir y aprobar los primeros documentos `CONFIRMADO` en `main`.
 - **Pendiente de seguridad:** el aviso de GitHub todavía no verifica la firma (secreto). El riesgo es bajo, porque el aviso solo dispara una relectura desde GitHub y no puede inyectar contenido. La firma se agregará según `DEC-0002`.

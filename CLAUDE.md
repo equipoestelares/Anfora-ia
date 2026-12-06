@@ -182,7 +182,7 @@ Indicadas por la dirección el 2026-12-05 (detalle en `04-technology/`):
 * **CRM: EspoCRM** autohospedado en una **VPS de Hostinger**. Versión y API POR VALIDAR.
 * **Chatwoot**: PLANIFICADO, bandeja de WhatsApp.
 * **n8n**: PLANIFICADO, automatización y orquestación.
-* **WhatsApp con IA**: PLANIFICADO, ver `PROJ-0001`.
+* **WhatsApp con IA**: PLANIFICADO, ver `PROJ-0002`.
 
 [POR VALIDAR] Pendiente de listar el resto de herramientas (documentos, correo, hosting de otros servicios, etc.).
 

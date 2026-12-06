@@ -1,16 +1,16 @@
 ---
 id: DEC-0004
-titulo: El agente de IA del PROJ-0001 usa modelos de OpenAI
+titulo: El agente de IA del PROJ-0002 usa modelos de OpenAI
 estado: CONFIRMADO
 fecha: 2026-12-05
-ambito: Agente de atención inicial por WhatsApp (PROJ-0001)
+ambito: Agente de atención inicial por WhatsApp (PROJ-0002)
 dominio: tecnologia-seguridad
 alto_impacto: true
 revision_cruzada: pendiente
 fuente: "Indicación de la dirección en sesión de trabajo, 2026-12-05"
 ---
 
-# DEC-0004: El agente de IA del PROJ-0001 usa modelos de OpenAI
+# DEC-0004: El agente de IA del PROJ-0002 usa modelos de OpenAI
 
 ## Contexto
 El agente necesita un proveedor de modelos de lenguaje (decisión D3 del [análisis de dependencias](../../10-projects/whatsapp-ia-triage-leads/ANALISIS-DEPENDENCIAS.md)). Las opciones eran OpenAI, Anthropic o ambos con respaldo. Los flujos de referencia revisados ya usaban OpenAI.

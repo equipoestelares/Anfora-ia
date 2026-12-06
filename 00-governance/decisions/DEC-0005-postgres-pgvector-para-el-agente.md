@@ -3,7 +3,7 @@ id: DEC-0005
 titulo: Un solo Postgres con pgvector para el agente (sin Redis ni Qdrant)
 estado: CONFIRMADO
 fecha: 2026-12-05
-ambito: Infraestructura de datos de los agentes de IA en n8n (PROJ-0001 y siguientes)
+ambito: Infraestructura de datos de los agentes de IA en n8n (PROJ-0002 y siguientes)
 dominio: tecnologia-seguridad
 alto_impacto: false
 revision_cruzada: no-aplica
@@ -18,7 +18,7 @@ La VPS no tiene Postgres ni Redis (dirección, 2026-12-05). El agente necesita:
 - una forma de agrupar los mensajes seguidos;
 - en la fase 2, una base de vectores para el RAG.
 
-Los flujos de referencia usaban Postgres, Redis y Qdrant. La VPS ya aloja EspoCRM y alojará Chatwoot, que consume bastante memoria. Corresponde a la decisión D8 del [PROJ-0001](../../10-projects/whatsapp-ia-triage-leads/ANALISIS-DEPENDENCIAS.md).
+Los flujos de referencia usaban Postgres, Redis y Qdrant. La VPS ya aloja EspoCRM y alojará Chatwoot, que consume bastante memoria. Corresponde a la decisión D8 del [PROJ-0002](../../10-projects/whatsapp-ia-triage-leads/ANALISIS-DEPENDENCIAS.md).
 
 ## Decisión
 Instalar **un solo Postgres con la extensión pgvector** para los agentes de n8n. En esa base viven:

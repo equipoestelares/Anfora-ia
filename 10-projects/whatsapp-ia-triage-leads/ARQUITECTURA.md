@@ -1,10 +1,10 @@
 ---
-id: PROJ-0001
+id: PROJ-0002
 titulo: Arquitectura propuesta — WhatsApp con IA para triage de leads
 estado: RECOMENDACIÓN
 fase: EN ANÁLISIS
 dominio: tecnologia-seguridad
-ambito: Propuesta de componentes y flujo del PROJ-0001
+ambito: Propuesta de componentes y flujo del PROJ-0002
 fuente: "Propuesta técnica de Claude Code, 2026-12-05; pendiente de aprobación"
 ultima_actualizacion: 2026-12-05
 ---

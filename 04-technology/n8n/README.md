@@ -10,10 +10,10 @@ ultima_actualizacion: 2026-12-05
 # n8n
 
 ## Para qué se usa
-Orquesta las automatizaciones. En el PROJ-0001 recibe los mensajes de Chatwoot, llama al modelo de IA, aplica el triage y registra el lead en el CRM.
+Orquesta las automatizaciones. En el PROJ-0002 recibe los mensajes de Chatwoot, llama al modelo de IA, aplica el triage y registra el lead en el CRM.
 
 ## Proyectos que lo usan
-- [`PROJ-0001`](../../10-projects/whatsapp-ia-triage-leads/README.md): WhatsApp con IA para triage de leads.
+- [`PROJ-0002`](../../10-projects/whatsapp-ia-triage-leads/README.md): WhatsApp con IA para triage de leads.
 
 ## Instalación
 | Dato | Valor |
@@ -30,7 +30,7 @@ Fichas en [`04-technology/workflows/`](../workflows/) cuando estén estables (`W
 
 ## Credenciales
 
-Creadas el 2026-12-05 para el PROJ-0001 (solo los nombres; los valores viven en n8n):
+Creadas el 2026-12-05 para el PROJ-0002 (solo los nombres; los valores viven en n8n):
 
 | Nombre | Tipo |
 |---|---|

@@ -1,10 +1,10 @@
 ---
-id: PROJ-0001
+id: PROJ-0002
 titulo: Guía de configuración previa a la construcción
 estado: RECOMENDACIÓN
 fase: EN DISEÑO
 dominio: tecnologia-seguridad
-ambito: Pasos que hace el equipo en Chatwoot, EspoCRM, la VPS y n8n antes de construir los workflows del PROJ-0001
+ambito: Pasos que hace el equipo en Chatwoot, EspoCRM, la VPS y n8n antes de construir los workflows del PROJ-0002
 fuente: "Guía de Claude Code, 2026-12-05, según ESPECIFICACION-FLUJO-ATENCION.md v0.2"
 ultima_actualizacion: 2026-12-05
 ---

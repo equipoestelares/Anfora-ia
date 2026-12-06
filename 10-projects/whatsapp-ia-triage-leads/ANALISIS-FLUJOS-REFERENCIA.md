@@ -1,10 +1,10 @@
 ---
-id: PROJ-0001
+id: PROJ-0002
 titulo: Análisis de flujos de referencia de atención por WhatsApp
 estado: RECOMENDACIÓN
 fase: EN ANÁLISIS
 dominio: tecnologia-seguridad
-ambito: Revisión de tres workflows de n8n existentes, usados como base para el flujo de atención inicial del PROJ-0001
+ambito: Revisión de tres workflows de n8n existentes, usados como base para el flujo de atención inicial del PROJ-0002
 fuente: "Revisión técnica de Claude Code, 2026-12-05, sobre tres JSON exportados de n8n aportados por la dirección"
 ultima_actualizacion: 2026-12-05
 ---

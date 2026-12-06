@@ -13,7 +13,7 @@ ultima_actualizacion: 2026-12-05
 Bandeja de conversaciones de código abierto. Conecta el número de WhatsApp, deja que el agente de IA (vía n8n) responda y permite que los asesores tomen la conversación cuando haga falta.
 
 ## Proyectos que lo usan
-- [`PROJ-0001`](../../10-projects/whatsapp-ia-triage-leads/README.md): WhatsApp con IA para triage de leads.
+- [`PROJ-0002`](../../10-projects/whatsapp-ia-triage-leads/README.md): WhatsApp con IA para triage de leads.
 
 ## Instalación
 | Dato | Valor |

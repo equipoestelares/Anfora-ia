@@ -50,4 +50,4 @@ El flujo de referencia tenía dos umbrales que se contradecían: "3 a 7 millones
 ## 5. Pendiente de revisar con la dirección
 
 - **Revisión cruzada de cumplimiento:** el flujo de referencia pedía no mencionar nunca la palabra "seguro". Antes de reutilizar ese enfoque hay que revisarlo (ver el [análisis](../../10-projects/whatsapp-ia-triage-leads/ANALISIS-FLUJOS-REFERENCIA.md), sección 6).
-- **Aviso de tratamiento de datos:** se piden la edad y los ingresos. Hace falta el texto de autorización (pregunta P10 del PROJ-0001).
+- **Aviso de tratamiento de datos:** se piden la edad y los ingresos. Hace falta el texto de autorización (pregunta P10 del PROJ-0002).
