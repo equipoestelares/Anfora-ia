@@ -1,31 +1,31 @@
 ---
 id: KB-0003
 titulo: Cómo funciona la asesoría
-estado: POR VALIDAR
+estado: CONFIRMADO
 audiencia: leads
-etiquetas: [asesoria, proceso, modalidad, costo]
+etiquetas: [asesoria, proceso, modalidad, costo, duracion]
 vigencia: permanente
 responsable: equipo comercial
-fuente: "02-business/processes/proceso-comercial.md (SRC-0002, SRC-0003); 02-business/commercial/CRITERIOS-CALIFICACION-LEADS.md; 01-company/strategy/mision-vision-y-valores.md (SRC-0001)"
+fuente: "02-business/processes/proceso-comercial.md (SRC-0002, SRC-0003); 01-company/strategy/mision-vision-y-valores.md (SRC-0001); respuestas de la dirección del 2026-12-06"
 ultima_revision: 2026-12-06
 ---
 
 # Cómo funciona la asesoría
 
 ## ¿Qué es la asesoría?
-Es una conversación personalizada con un consultor de Ánfora. Entendemos tu situación y tus metas (tu familia, tu retiro, tu patrimonio, la educación de tus hijos) y, con base en eso, te mostramos una propuesta pensada para ti. No es una charla genérica.
+Es una conversación personalizada con uno de nuestros asesores. Entendemos tu situación y tus metas (tu familia, tu retiro, tu patrimonio, la educación de tus hijos) y, con base en eso, te mostramos una propuesta pensada para ti. No es una charla genérica.
 
 ## ¿Qué pasa en la asesoría?
-Primero hacemos un análisis de tus necesidades para encontrar qué es lo que más te importa proteger o lograr. Después te presentamos una propuesta ajustada a eso y te explicamos cada parte con claridad, sin letra pequeña.
+Primero analizamos tus necesidades para encontrar qué es lo que más te importa proteger o lograr. Después te presentamos una propuesta ajustada a eso y te explicamos cada parte con claridad, sin letra pequeña.
 
 ## ¿Tiene algún costo?
-[POR VALIDAR] Si la asesoría es gratuita. Esta respuesta no se publica hasta que se confirme.
+No. La asesoría es gratuita.
 
 ## ¿Es presencial o virtual?
-Si vives en Medellín o en el área metropolitana (Envigado, Sabaneta, Itagüí, Bello), puede ser presencial. Si vives en otra ciudad, la hacemos de forma virtual. [POR VALIDAR] Esta regla y el lugar de las reuniones presenciales.
+Principalmente es virtual, así que puedes hacerla desde donde estés. Si estás en Medellín, también podemos reunirnos en persona.
 
 ## ¿Cuánto dura?
-[POR VALIDAR] Duración habitual de la asesoría.
+Alrededor de 45 minutos, y como máximo una hora.
 
 ## ¿Estoy obligado a comprar algo?
 No. La asesoría es para que entiendas tu situación y tomes una decisión con información real en la mano. Tú decides si quieres avanzar y cuándo.
@@ -34,5 +34,4 @@ No. La asesoría es para que entiendas tu situación y tomes una decisión con i
 Cuando terminemos estas preguntas iniciales, un asesor del equipo te escribe para coordinar el día y la hora.
 
 ## Qué no decir sobre este tema
-- No confirmar que la asesoría es gratuita hasta que esté validado.
 - No dar fechas ni horas: el agendamiento lo coordina el asesor.

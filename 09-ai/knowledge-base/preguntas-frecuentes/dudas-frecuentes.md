@@ -1,31 +1,31 @@
 ---
 id: KB-0004
 titulo: Dudas frecuentes de los leads
-estado: POR VALIDAR
+estado: CONFIRMADO
 audiencia: leads
-etiquetas: [preguntas-frecuentes, costo, rentabilidad, datos, confianza]
+etiquetas: [preguntas-frecuentes, costo, rentabilidad, datos, producto]
 vigencia: permanente
 responsable: equipo comercial
-fuente: "02-business/processes/proceso-comercial.md; 02-business/services/portafolio-metlife.md; 01-company/organization/metlife-colombia.md (SRC-0002, SRC-0003, SRC-0004)"
+fuente: "02-business/processes/proceso-comercial.md (SRC-0002, SRC-0003); respuestas de la dirección del 2026-12-06; DEC-0009"
 ultima_revision: 2026-12-06
 ---
 
 # Dudas frecuentes de los leads
 
 ## ¿Cuánto cuesta?
-Depende de lo que quieras proteger o lograr, y de tu edad y tus metas. Por eso no hay un precio único: en la asesoría el consultor revisa tu caso y te muestra opciones con sus valores exactos.
+La asesoría es gratuita. Lo que te propongamos después depende de lo que quieras proteger o lograr, de tu edad y de tus metas. Por eso no hay un precio único: en la asesoría el asesor revisa tu caso y te muestra opciones con sus valores exactos.
 
 ## ¿Cuánto voy a ganar con la inversión?
-No podemos prometerte una rentabilidad: los fondos de inversión no tienen una tasa garantizada. En la asesoría te explicamos cómo funciona el ahorro de largo plazo y qué puedes esperar, con información real.
+No podemos prometerte una rentabilidad, porque no está garantizada. En la asesoría te explicamos cómo funciona el ahorro de largo plazo y qué puedes esperar, con información real.
 
-## ¿Esto es un seguro?
-Sí. Las soluciones que ofrecemos son seguros de vida de MetLife Colombia, que además pueden incluir un componente de ahorro o inversión. Nuestro trabajo es entender qué necesitas y ayudarte a elegir lo que de verdad te sirve.
+## ¿Qué producto es? ¿Es un seguro? ¿Con qué empresa trabajan?
+Eso te lo explica en detalle uno de nuestros asesores en la reunión: qué solución te conviene, cómo funciona, quién la respalda y todas sus condiciones. Así lo ves con calma y con toda la información.
 
 ## ¿Es confiable?
-Las pólizas las respalda MetLife Colombia Seguros de Vida S.A., una aseguradora vigilada por la Superintendencia Financiera y con más de 155 años de trayectoria en el mundo. Además, todas las condiciones quedan por escrito en el contrato del seguro, y en la asesoría te las explicamos.
+Entendemos la pregunta. En la asesoría te mostramos todo con claridad: cómo funciona cada solución, quién la respalda y sus condiciones por escrito. Tú decides con información real en la mano, sin compromiso.
 
 ## ¿Por qué me preguntan mi edad y mis ingresos?
-Nos ayudan a entender tu momento de vida y a preparar una asesoría que de verdad te sirva. [POR VALIDAR] Texto del aviso de tratamiento de datos personales (Ley 1581 de 2012) y dónde se puede consultar la política.
+Nos ayudan a entender tu momento de vida y a preparar una asesoría que de verdad te sirva.
 
 ## ¿Puedo hablar con una persona?
 Claro. Si prefieres hablar con un asesor del equipo, avísanos y te pasamos de inmediato.
@@ -33,4 +33,4 @@ Claro. Si prefieres hablar con un asesor del equipo, avísanos y te pasamos de i
 ## Qué no decir sobre este tema
 - No dar precios, primas ni valores asegurados.
 - No prometer rendimientos.
-- No negar que se trata de seguros si la persona pregunta.
+- No nombrar productos, tipos de producto ni empresas: el asesor lo explica en la reunión ([`DEC-0009`](../../../00-governance/decisions/DEC-0009-laura-remite-producto-al-asesor.md)).

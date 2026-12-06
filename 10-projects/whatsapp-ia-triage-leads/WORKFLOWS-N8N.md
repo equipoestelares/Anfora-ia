@@ -87,7 +87,9 @@ Diferencias con la [especificación v0.2](ESPECIFICACION-FLUJO-ATENCION.md):
 
 ## 6. Pendientes conocidos
 
-- **Horarios de contacto (Ley 2300 de 2023):** según [`ecosistema-digital.md`](../../06-marketing/brand/ecosistema-digital.md), las respuestas y mensajes comerciales deben respetar los horarios legales: lunes a viernes de 7:00 a. m. a 7:00 p. m., sábados de 8:00 a. m. a 3:00 p. m., ni domingos ni festivos. Hoy Laura responde a cualquier hora. [POR VALIDAR] con criterio jurídico si una respuesta a un mensaje que el lead inició cuenta como contacto comercial, y si Laura debe responder fuera de horario con un mensaje fijo.
+- **Ajustar el prompt de Laura a las respuestas de la dirección del 2026-12-06.** Cambiar la regla de modalidad: hoy dice "presencial en el área metropolitana", y debe decir "principalmente virtual; presencial si está en Medellín". Agregar la regla de [`DEC-0009`](../../00-governance/decisions/DEC-0009-laura-remite-producto-al-asesor.md): no mencionar productos, seguros ni MetLife, y remitir al asesor. Es un cambio en un workflow en producción, así que se hace con autorización.
+
+- **Horarios de contacto (Ley 2300 de 2023):** la dirección decidió que Laura responde a cualquier hora los mensajes que inician los leads ([`DEC-0008`](../../00-governance/decisions/DEC-0008-laura-responde-a-cualquier-hora.md)). Falta la revisión jurídica. Los mensajes que inicie la empresa (seguimientos, campañas) sí deben respetar los horarios legales.
 
 - `Telegram Anfora` y el `chat_id` de alertas.
 - Conectar EspoCRM cuando estén los campos personalizados ([ficha del CRM](../../04-technology/crm/README.md)).

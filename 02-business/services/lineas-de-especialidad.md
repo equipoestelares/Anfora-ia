@@ -22,5 +22,7 @@ La marca organiza la oferta en seis líneas (`SRC-0011`). La columna "Respuesta 
 
 ## Puntos a validar
 
+- **Respuesta de la dirección (2026-12-06):** Ánfora **no ofrece** hoy blindaje empresarial ni optimización tributaria. Esas dos líneas no se ofrecen a los leads (ver [`KB-0002`](../../09-ai/knowledge-base/servicios/en-que-te-podemos-ayudar.md)).
+
 - **Alcance real.** Según el equipo (`SRC-0002`), el negocio actual se centra en los productos de MetLife (PUF, Ecosistema de Bienestar, AP). "Blindaje empresarial" y "Optimización tributaria" pueden ser líneas `PLANIFICADAS` o depender de especialistas externos. El valor "Especialización real" de la marca exige no ofrecer una línea sin el especialista que la respalde.
 - **Especialistas por línea.** Quién atiende cada línea (relacionado con los "15 especialistas" de la maqueta).

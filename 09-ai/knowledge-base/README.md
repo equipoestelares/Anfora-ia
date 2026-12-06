@@ -41,10 +41,10 @@ Aquí vive todo lo que Laura, la asistente de WhatsApp, puede responderle a un l
 
 | ID | Título | Carpeta | Estado |
 |---|---|---|---|
-| `KB-0001` | [Quiénes somos](empresa/quienes-somos.md) | `empresa/` | POR VALIDAR |
-| `KB-0002` | [En qué te podemos ayudar](servicios/en-que-te-podemos-ayudar.md) | `servicios/` | POR VALIDAR |
-| `KB-0003` | [Cómo funciona la asesoría](asesoria/como-funciona-la-asesoria.md) | `asesoria/` | POR VALIDAR |
-| `KB-0004` | [Dudas frecuentes de los leads](preguntas-frecuentes/dudas-frecuentes.md) | `preguntas-frecuentes/` | POR VALIDAR |
-| `KB-0005` | [Lo que Laura no debe decir](limites/lo-que-laura-no-debe-decir.md) | `limites/` | POR VALIDAR |
+| `KB-0001` | [Quiénes somos](empresa/quienes-somos.md) | `empresa/` | CONFIRMADO |
+| `KB-0002` | [En qué te podemos ayudar](servicios/en-que-te-podemos-ayudar.md) | `servicios/` | CONFIRMADO |
+| `KB-0003` | [Cómo funciona la asesoría](asesoria/como-funciona-la-asesoria.md) | `asesoria/` | CONFIRMADO |
+| `KB-0004` | [Dudas frecuentes de los leads](preguntas-frecuentes/dudas-frecuentes.md) | `preguntas-frecuentes/` | CONFIRMADO |
+| `KB-0005` | [Lo que Laura no debe decir](limites/lo-que-laura-no-debe-decir.md) | `limites/` | CONFIRMADO |
 
-Redactados el 2026-12-06 a partir de la información de la empresa en `01-company/`, `02-business/` y `06-marketing/`. Antes de pasar a `CONFIRMADO` hay que resolver los `[POR VALIDAR]` que tiene cada documento.
+Redactados el 2026-12-06 a partir de la información de la empresa en `01-company/`, `02-business/` y `06-marketing/`, y actualizados con las respuestas de la dirección del mismo día. La dirección los aprobó como `CONFIRMADO` el 2026-12-06.

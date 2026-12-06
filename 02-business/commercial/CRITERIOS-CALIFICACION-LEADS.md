@@ -37,19 +37,15 @@ ultima_actualizacion: 2026-12-05
 
 El flujo de referencia tenía dos umbrales que se contradecían: "3 a 7 millones, según el interés" y "preferiblemente más de 5 millones". La dirección resolvió la contradicción el 2026-12-05: **mínimo 5 millones**. Ambos umbrales anteriores quedan como **HISTÓRICO**.
 
-## 4. Modalidad de la cita según la ubicación
+## 4. Modalidad de la asesoría
 
-| Ubicación | Modalidad |
-|---|---|
-| Área metropolitana de Medellín (Medellín, Envigado, Sabaneta, Itagüí, Bello) | Presencial, con prioridad a Medellín, o virtual |
-| Municipios cercanos (por ejemplo Copacabana, Caldas, Barbosa, Santa Elena, La Ceja) | Preguntar si prefiere ir a Medellín o una reunión virtual |
-| Otra ciudad | Virtual |
+**Principalmente virtual**, desde cualquier ciudad. Si la persona está en **Medellín**, también puede ser presencial (dirección, 2026-12-06). La asesoría es gratuita y dura alrededor de 45 minutos, con un máximo de una hora.
 
-[POR VALIDAR] Que estas sedes y municipios apliquen a Anfora.
+La regla anterior (presencial por defecto en el área metropolitana y virtual para otras ciudades) queda como **HISTÓRICO**.
 
 ## 5. Pendiente de revisar con la dirección
 
 - **Diferencia con el perfil de cliente** ([`perfil-de-cliente.md`](perfil-de-cliente.md), traído desde `main` el 2026-12-06). Ese documento define umbrales por producto (Protección UniversalFlex: más de 10 millones; Accidentes Personales: más de 5 millones) y un rango de edad de 30 a 50 años, con un segmento de 35 a 45. Laura hoy aplica solo el mínimo de 5 millones, sin filtro de edad. No es una contradicción directa, pero no se elige una regla por cuenta propia (`CLAUDE.md`, "Conflictos de información"). [POR VALIDAR] Si el triage debe considerar la edad y el producto.
 
-- **Revisión cruzada de cumplimiento:** el flujo de referencia pedía no mencionar nunca la palabra "seguro". Antes de reutilizar ese enfoque hay que revisarlo (ver el [análisis](../../10-projects/whatsapp-ia-triage-leads/ANALISIS-FLUJOS-REFERENCIA.md), sección 6).
-- **Aviso de tratamiento de datos:** se piden la edad y los ingresos. Hace falta el texto de autorización (pregunta P10 del PROJ-0002).
+- **Cómo habla Laura del producto:** decidido en [`DEC-0009`](../../00-governance/decisions/DEC-0009-laura-remite-producto-al-asesor.md). Laura no menciona productos, seguros ni MetLife; si le preguntan, remite al asesor. Queda pendiente la revisión cruzada de cumplimiento.
+- **Aviso de tratamiento de datos:** se piden la edad y los ingresos. Hace falta el texto de autorización (pregunta P10 del PROJ-0002). La dirección lo dejó pendiente el 2026-12-06.
