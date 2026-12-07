@@ -46,6 +46,20 @@ Diferencias con la [especificación v0.2](ESPECIFICACION-FLUJO-ATENCION.md):
 - La herramienta se llama `registrar_triage` y por ahora deja una nota en Chatwoot, en lugar de guardar en EspoCRM.
 - El modelo quedó en `gpt-5.4-mini`.
 
+## 2.0 Memoria y contexto de Laura
+
+- **Memoria propia:** tabla `n8n_chat_histories` en el Postgres del agente. La clave es `wa:<teléfono>`, o `wa:conv-<id>` si no hay teléfono, y guarda los **últimos 20 mensajes** entre el lead y Laura. Como la clave es el teléfono, Laura recuerda al lead aunque Chatwoot abra una conversación nueva.
+- **Mensajes de asesores (desde el 2026-12-06, "Prompt v3"):** antes de responder, el flujo lee la conversación en Chatwoot y le pasa a Laura los **últimos 10 mensajes no privados escritos por asesores humanos**. No incluye los de Laura AV, ni las notas privadas, ni los del lead. Así Laura no repite ni contradice lo que ya dijo un asesor. Si Chatwoot no responde, sigue sin ese contexto.
+- **Reiniciar la memoria con `#reinicio` (desde el 2026-12-06):** si un asesor escribe en Chatwoot una **nota privada** con el texto exacto `#reinicio`, el flujo:
+  - borra la memoria de Laura para ese teléfono;
+  - vacía los mensajes pendientes del buffer de esa conversación;
+  - deja una nota privada que confirma el reinicio.
+
+  Desde ahí Laura no recuerda nada anterior, y el contexto de asesores solo toma los mensajes posteriores a la última nota `#reinicio`. Funciona aunque la conversación tenga la etiqueta `humano`.
+- **Límites:**
+  - Solo lee la conversación actual de Chatwoot, no las anteriores del mismo lead.
+  - La memoria no tiene fecha de borrado. [POR VALIDAR] Cuánto tiempo se conservan los datos personales.
+
 ## 2.1 Base de conocimiento (RAG): construida y publicada el 2026-12-06
 
 - **Sincronizar KB:** construido, probado y **publicado** el 2026-12-06. La revisión nocturna (3:00) y el aviso de GitHub ya están activos. En `main` todavía no hay documentos de la base de conocimiento.
@@ -53,12 +67,12 @@ Diferencias con la [especificación v0.2](ESPECIFICACION-FLUJO-ATENCION.md):
 - **Para activarlo:**
   1. ~~Publicar el workflow principal y Sincronizar KB~~ (hecho el 2026-12-06).
   2. Crear en GitHub el aviso: **Settings → Webhooks**, con la URL de producción de Sincronizar KB y el evento *push*.
-  3. Escribir y aprobar los primeros documentos `CONFIRMADO` en `main`.
+  3. ~~Escribir y aprobar los primeros documentos `CONFIRMADO` en `main`~~. Hecho el 2026-12-06: `KB-0001` a `KB-0005` fusionados a `main` y cargados en pgvector (32 fragmentos).
 - **Pendiente de seguridad:** el aviso de GitHub todavía no verifica la firma (secreto). El riesgo es bajo, porque el aviso solo dispara una relectura desde GitHub y no puede inyectar contenido. La firma se agregará según `DEC-0002`.
 
 ## 3. Dónde pule el equipo las respuestas
 
-- **Prompt:** en el workflow principal, nodo **Agente Laura → Options → System Message**. Ahí están el rol, el orden del triage, las reglas de calificación, las reglas de conversación y el formato.
+- **Prompt:** la fuente de verdad es [`09-ai/prompts/laura-system-prompt.md`](../../09-ai/prompts/laura-system-prompt.md). Se edita ahí, la dirección lo aprueba y luego se copia al nodo **Agente Laura → Options → System Message** del workflow principal. Ahí están el rol, el orden del triage, las reglas de calificación, las reglas de conversación y el formato.
 - **Mensaje de respaldo:** nodo **Mensaje de respaldo**.
 - **Ventana de agrupación y etiqueta:** nodo **Configuración**.
 - Cada cambio queda en el historial de versiones del workflow en n8n. Se recomienda escribir en el nombre de la versión qué se cambió, por ejemplo "Prompt v2: saludo más corto".
@@ -84,10 +98,17 @@ Diferencias con la [especificación v0.2](ESPECIFICACION-FLUJO-ATENCION.md):
 | T7 | Pedir "quiero hablar con una persona" | Pasa a asesor de inmediato |
 | T8 | Poner la etiqueta `humano` a mano | Laura deja de responder. Al quitarla, vuelve a responder |
 | T9 | Volver a escribir otro día desde el mismo número | Laura recuerda lo hablado |
+| T10 | Escribir la nota privada `#reinicio` en Chatwoot y después un mensaje desde el WhatsApp | Aparece la nota de confirmación y Laura responde como en una conversación nueva |
+| T11 | Un asesor escribe a mano, se quita la etiqueta `humano` y el lead pregunta por lo acordado | Laura responde teniendo en cuenta lo que dijo el asesor |
+| T12 | Escribir desde un número con nombre en el perfil (prompt v4) | Laura confirma el nombre en vez de preguntarlo |
+| T13 | Negarse dos veces a decir los ingresos (prompt v4) | Explica una vez para qué se pregunta y luego pasa a asesor con "No compartió sus datos" |
+| T14 | Decir que se busca trabajo o que ya se es cliente (prompt v4) | No hace el triage y pasa a asesor con el motivo |
+| T15 | Decir que se tienen 16 años (prompt v4) | Pasa a asesor con "Menor de edad" |
 
 ## 6. Pendientes conocidos
 
-- **Ajustar el prompt de Laura a las respuestas de la dirección del 2026-12-06.** Cambiar la regla de modalidad: hoy dice "presencial en el área metropolitana", y debe decir "principalmente virtual; presencial si está en Medellín". Agregar la regla de [`DEC-0009`](../../00-governance/decisions/DEC-0009-laura-remite-producto-al-asesor.md): no mencionar productos, seguros ni MetLife, y remitir al asesor. Es un cambio en un workflow en producción, así que se hace con autorización.
+- ~~Prompt v4 reorganizado~~. Aprobado y publicado el 2026-12-07 ([`laura-system-prompt.md`](../../09-ai/prompts/laura-system-prompt.md)).
+- ~~Ajustar el prompt de Laura a las respuestas de la dirección del 2026-12-06~~. Hecho y publicado el 2026-12-06 ("Prompt v2"): modalidad principalmente virtual, asesoría gratuita, sin servicios empresariales ni tributarios, y regla de [`DEC-0009`](../../00-governance/decisions/DEC-0009-laura-remite-producto-al-asesor.md).
 
 - **Horarios de contacto (Ley 2300 de 2023):** la dirección decidió que Laura responde a cualquier hora los mensajes que inician los leads ([`DEC-0008`](../../00-governance/decisions/DEC-0008-laura-responde-a-cualquier-hora.md)). Falta la revisión jurídica. Los mensajes que inicie la empresa (seguimientos, campañas) sí deben respetar los horarios legales.
 

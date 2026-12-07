@@ -7,7 +7,7 @@ dominio: tecnologia-seguridad
 ambito: Atender por WhatsApp con IA a los leads que llegan por pauta, hacerles un triage inicial y registrarlos en el CRM
 fuente: "Indicación de la dirección en sesión de trabajo, 2026-12-05"
 fecha_inicio: 2026-12-05
-ultima_actualizacion: 2026-12-05
+ultima_actualizacion: 2026-12-07
 ---
 
 # PROJ-0002: WhatsApp con IA para triage de leads de pauta
@@ -40,13 +40,14 @@ El foco es **desarrollar tecnología de automatización** y **documentar todo el
 | [`ANALISIS-DEPENDENCIAS.md`](ANALISIS-DEPENDENCIAS.md) | Qué se sabe, qué falta y qué decisiones hacen falta. Obligatorio antes de diseñar. |
 | [`ARQUITECTURA.md`](ARQUITECTURA.md) | Propuesta de arquitectura y del flujo de triage. Es una RECOMENDACIÓN y todavía no está aprobada. |
 | [`ESPECIFICACION-FLUJO-ATENCION.md`](ESPECIFICACION-FLUJO-ATENCION.md) | Diseño detallado de los workflows (nodos, herramientas, prompt, errores y pruebas). Es una RECOMENDACIÓN pendiente de aprobar antes de construir. |
-| [`DISENO-RAG.md`](DISENO-RAG.md) | Diseño del RAG de Laura: base de conocimiento en GitHub, carga en pgvector, actualización y consulta. Es una RECOMENDACIÓN con decisiones pendientes. |
-| [`WORKFLOWS-N8N.md`](WORKFLOWS-N8N.md) | Workflows de la versión 1 construidos en n8n (sin activar): inventario, cómo funcionan, dónde se pule el prompt, pasos para activar y pruebas. |
+| [`DISENO-RAG.md`](DISENO-RAG.md) | Diseño del RAG de Laura: base de conocimiento en GitHub, carga en pgvector, actualización y consulta. Aprobado (`DEC-0007`), construido y en uso. |
+| [`09-ai/prompts/laura-system-prompt.md`](../../09-ai/prompts/laura-system-prompt.md) | Prompt de sistema de Laura: fuente de verdad y versiones. En producción, la v4 (2026-12-07). |
+| [`WORKFLOWS-N8N.md`](WORKFLOWS-N8N.md) | Workflows en n8n (publicados): inventario, cómo funcionan, memoria, `#reinicio`, RAG, dónde se pule el prompt, pruebas y pendientes. |
 | [`GUIA-CONFIGURACION.md`](GUIA-CONFIGURACION.md) | Pasos que hace el equipo en Chatwoot, EspoCRM, la VPS (Postgres) y las credenciales de n8n antes de construir. |
 | [`ANALISIS-FLUJOS-REFERENCIA.md`](ANALISIS-FLUJOS-REFERENCIA.md) | Revisión de tres flujos existentes de atención por WhatsApp: errores, mejoras y base propuesta. Es una RECOMENDACIÓN. |
 
 ## Estado actual
 
 - **Fase:** EN DESARROLLO.
-- **Siguiente paso:** activar y probar la versión 1 según [`WORKFLOWS-N8N.md`](WORKFLOWS-N8N.md), secciones 4 y 5.
-- **Workflows:** versión 1 construida en n8n el 2026-12-05, sin activar ([`WORKFLOWS-N8N.md`](WORKFLOWS-N8N.md)). Cuando quede estable, su ficha irá a `04-technology/workflows/` con un `WF-XXXX`.
+- **Siguiente paso:** probar el prompt v4 de Laura con las pruebas de [`WORKFLOWS-N8N.md`](WORKFLOWS-N8N.md), sección 5, incluidas las T12 a T15 de los casos especiales.
+- **Workflows:** versión 1 construida en n8n el 2026-12-05 y publicada ([`WORKFLOWS-N8N.md`](WORKFLOWS-N8N.md)). Cuando quede estable, su ficha irá a `04-technology/workflows/` con un `WF-XXXX`.
