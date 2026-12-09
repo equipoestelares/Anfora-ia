@@ -153,14 +153,14 @@ En n8n: **Credenciales → Crear**. Los nombres exactos importan porque los work
 | `Chatwoot API Anfora` | Header Auth | Nombre: `api_access_token`. Valor: el token del usuario técnico (paso 1.2.3) |
 | `CRM Anfora` | Header Auth | Nombre: `X-Api-Key`. Valor: la API Key del usuario API de EspoCRM (paso 2.2.2) |
 | `Postgres Anfora` | Postgres | Host (el nombre del contenedor `postgres-agentes` si n8n está en la misma red), base `agentes`, usuario `n8n_agentes`, la contraseña y el puerto `5432` |
-| `Telegram Anfora` | Telegram | El token del bot de alertas (sección 4.1) |
+| `Telegram Laura Anfora` | Telegram | El token del bot de alertas (sección 4.1) |
 
 Después de crear cada credencial, usar el botón de prueba de conexión cuando exista.
 
 ### 4.1 Bot de Telegram para las alertas de error
 
 1. En Telegram, abrir **@BotFather** → `/newbot` → darle un nombre (por ejemplo "Alertas Anfora") y un usuario terminado en `bot`. BotFather entrega un **token**.
-2. Pegar el token **solo** en la credencial de n8n `Telegram Anfora` (tipo Telegram).
+2. Pegar el token **solo** en la credencial de n8n `Telegram Laura Anfora` (tipo Telegram).
 3. Crear un grupo de Telegram para las alertas (por ejemplo "Alertas Anfora"), agregar el bot y escribir cualquier mensaje en el grupo.
 4. Obtener el **`chat_id`** del grupo: abrir en el navegador `https://api.telegram.org/bot<TOKEN>/getUpdates`, cambiando `<TOKEN>` por el token, y buscar `"chat":{"id":-100...`. Ese número, negativo en los grupos, es el `chat_id`. No es secreto y se le puede pasar a Claude; el token **no**.
 

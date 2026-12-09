@@ -28,7 +28,7 @@ ultima_actualizacion: 2026-12-05
 | `PROJ-0002 \| Preparación Postgres \| DEV` | `eblKdRC3zBnFr3W4` | Manual | Crea las tablas `buffer_mensajes`, `kb_fragmentos` y `kb_documentos`. Ejecutado con éxito |
 | `PROJ-0002 \| Sincronizar KB \| DEV` | `bNz4HzdcWLbaaGmF` | Aviso de GitHub + nocturno + manual | Copia la base de conocimiento de `main` a pgvector ([`DISENO-RAG.md`](DISENO-RAG.md)). **Publicado** |
 
-Credenciales usadas (solo los nombres): `Chatwoot API Anfora`, `OpenAI Anfora`, `Postgres Anfora` y `Telegram Anfora` (esta última aún no existe).
+Credenciales usadas (solo los nombres): `Chatwoot API Anfora`, `OpenAI Anfora`, `Postgres Anfora` y `Telegram Laura Anfora`.
 
 ## 2. Flujo principal, por etapas
 
@@ -79,7 +79,7 @@ Diferencias con la [especificación v0.2](ESPECIFICACION-FLUJO-ATENCION.md):
 
 ## 4. Pasos para activar (los hace el equipo)
 
-1. **Telegram:** crear la credencial `Telegram Anfora` y poner el `chat_id` en el nodo **Avisar en Telegram** del workflow de alertas ([guía](GUIA-CONFIGURACION.md), sección 4.1).
+1. ~~**Telegram:** credencial `Telegram Laura Anfora` y `chat_id` en el nodo **Avisar en Telegram**~~ (hecho el 2026-12-09; alertas de error publicadas).
 2. **Activar** (publicar) el workflow principal en n8n. Los subflujos y el de alertas no necesitan activarse.
 3. **Conectar Chatwoot:** usar el **webhook de la cuenta** (**Configuración → Integraciones → Webhooks**, evento *Mensaje creado*) con la **URL de producción** del workflow principal. Se dispara con cada mensaje, sin importar el estado de la conversación. El Agent Bot no se usa: trabaja sobre conversaciones pendientes.
    > Desde ese momento, **todos** los mensajes de la bandeja pasan por Laura, salvo en las conversaciones con la etiqueta `humano`. Para no interferir con conversaciones en curso, antes de conectarlo hay que poner la etiqueta `humano` a las que ya atiende el equipo.
@@ -89,7 +89,7 @@ Diferencias con la [especificación v0.2](ESPECIFICACION-FLUJO-ATENCION.md):
 
 | # | Caso | Qué revisar |
 |---|---|---|
-| T1 | Escribir "Hola" desde un número de prueba | Laura saluda, se presenta y pregunta el nombre |
+| T1 | Escribir "Hola" desde un número de prueba | Laura saluda, se presenta, cuenta qué hace Ánfora y que la finalidad es una asesoría gratuita con un asesor, y pregunta qué le interesa. No pide edad ni ingresos en el primer mensaje |
 | T2 | Completar el triage con 5 millones o más | Nota privada con el triage, conversación asignada a Asesores, con la etiqueta `humano` y abierta |
 | T3 | Completar el triage con menos de 5 millones | Nota con NO_CUMPLE y despedida amable; si vuelve a escribir, Laura sigue respondiendo |
 | T4 | Enviar tres mensajes seguidos rápido | Una sola respuesta que atiende los tres |
@@ -100,19 +100,20 @@ Diferencias con la [especificación v0.2](ESPECIFICACION-FLUJO-ATENCION.md):
 | T9 | Volver a escribir otro día desde el mismo número | Laura recuerda lo hablado |
 | T10 | Escribir la nota privada `#reinicio` en Chatwoot y después un mensaje desde el WhatsApp | Aparece la nota de confirmación y Laura responde como en una conversación nueva |
 | T11 | Un asesor escribe a mano, se quita la etiqueta `humano` y el lead pregunta por lo acordado | Laura responde teniendo en cuenta lo que dijo el asesor |
-| T12 | Escribir desde un número con nombre en el perfil (prompt v4) | Laura confirma el nombre en vez de preguntarlo |
+| T12 | Escribir desde un número con nombre en el perfil (prompt v4.1) | Laura usa el nombre del perfil y no lo pregunta |
 | T13 | Negarse dos veces a decir los ingresos (prompt v4) | Explica una vez para qué se pregunta y luego pasa a asesor con "No compartió sus datos" |
 | T14 | Decir que se busca trabajo o que ya se es cliente (prompt v4) | No hace el triage y pasa a asesor con el motivo |
 | T15 | Decir que se tienen 16 años (prompt v4) | Pasa a asesor con "Menor de edad" |
+| T16 | Completar el triage completo (prompt v4.2) | Las respuestas no empiezan todas con "Perfecto/Gracias/Claro" + nombre; el nombre aparece pocas veces |
 
 ## 6. Pendientes conocidos
 
-- ~~Prompt v4 reorganizado~~. Aprobado y publicado el 2026-12-07 ([`laura-system-prompt.md`](../../09-ai/prompts/laura-system-prompt.md)).
+- ~~Prompt v4 reorganizado v4.1 (primer mensaje y orden del triage) y v4.2 (no repetir el nombre)~~. Aprobados y publicados el 2026-12-07 ([`laura-system-prompt.md`](../../09-ai/prompts/laura-system-prompt.md)).
 - ~~Ajustar el prompt de Laura a las respuestas de la dirección del 2026-12-06~~. Hecho y publicado el 2026-12-06 ("Prompt v2"): modalidad principalmente virtual, asesoría gratuita, sin servicios empresariales ni tributarios, y regla de [`DEC-0009`](../../00-governance/decisions/DEC-0009-laura-remite-producto-al-asesor.md).
 
 - **Horarios de contacto (Ley 2300 de 2023):** la dirección decidió que Laura responde a cualquier hora los mensajes que inician los leads ([`DEC-0008`](../../00-governance/decisions/DEC-0008-laura-responde-a-cualquier-hora.md)). Falta la revisión jurídica. Los mensajes que inicie la empresa (seguimientos, campañas) sí deben respetar los horarios legales.
 
-- `Telegram Anfora` y el `chat_id` de alertas.
+- `Telegram Laura Anfora` y el `chat_id` de alertas.
 - Conectar EspoCRM cuando estén los campos personalizados ([ficha del CRM](../../04-technology/crm/README.md)).
 - Aviso de tratamiento de datos en el prompt (P10) y revisión de cumplimiento.
 - Si un asesor responde a mano sin poner la etiqueta `humano`, Laura también seguirá respondiendo. El equipo debe usar la etiqueta para tomar una conversación.

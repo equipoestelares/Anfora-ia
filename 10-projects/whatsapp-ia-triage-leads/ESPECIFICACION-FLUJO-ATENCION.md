@@ -44,7 +44,7 @@ Todas se crean en n8n. Ningún nodo lleva secretos.
 | `OpenAI Anfora` | OpenAI | Agente, transcripción de audio y descripción de imágenes | Dirección |
 | `Chatwoot API Anfora` | Header Auth: `api_access_token` (token del usuario técnico de Chatwoot) | Responder, notas, etiquetas y cambio de estado | Dirección |
 | `Postgres Anfora` | Postgres | Memoria del agente, agrupación de mensajes y, en la fase 2, vectores con pgvector ([`DEC-0005`](../../00-governance/decisions/DEC-0005-postgres-pgvector-para-el-agente.md)) | Dirección |
-| `Telegram Anfora` | Telegram | Alertas de error (W4) | Dirección |
+| `Telegram Laura Anfora` | Telegram | Alertas de error (W4) | Dirección |
 | `CRM Anfora` | Header Auth: `X-Api-Key` | Buscar, crear y actualizar leads en EspoCRM | Dirección (API Key de un usuario de tipo API en EspoCRM) |
 
 Postgres y Redis **no existen** en la VPS (dirección, 2026-12-05). Postgres con pgvector se instalará en la misma VPS. Chatwoot trae su propio Postgres y Redis internos, que **no** se comparten con n8n. Los pasos de instalación y de creación de credenciales están en la [guía de configuración](GUIA-CONFIGURACION.md).
@@ -211,7 +211,7 @@ El interés no descarta: regístralo para orientar al asesor.
 
 ## 7. W4: alertas de error
 
-Workflow con Error Trigger. Envía el nombre del workflow, el nodo que falló, el mensaje de error y el enlace a la ejecución. Canal de aviso: **Telegram** (dirección, 2026-12-05), con la credencial `Telegram Anfora` y el chat de alertas definido en la configuración. No incluye datos personales del lead, solo el ID de la conversación.
+Workflow con Error Trigger. Envía el nombre del workflow, el nodo que falló, el mensaje de error y el enlace a la ejecución. Canal de aviso: **Telegram** (dirección, 2026-12-05), con la credencial `Telegram Laura Anfora` y el chat de alertas definido en la configuración. No incluye datos personales del lead, solo el ID de la conversación.
 
 ## 8. Casos de prueba (antes de pasar a PROD)
 
@@ -242,5 +242,5 @@ Workflow con Error Trigger. Envía el nombre del workflow, el nodo que falló, e
 | ~~Nombre del asistente y nombre comercial~~ | Resuelto: Laura, de Anfora Arquitectura Financiera | — |
 | Aviso de tratamiento de datos | Prompt | P10 |
 | Revisión de cumplimiento sobre cómo se nombra el producto | Prompt | Análisis de referencia, sección 6 |
-| ~~Canal de alertas~~ Telegram: falta crear el bot, la credencial `Telegram Anfora` y obtener el `chat_id` | W4 | Sección 7 y guía, sección 4.1 |
+| ~~Canal de alertas Telegram: bot, credencial `Telegram Laura Anfora` y `chat_id`~~ (hecho el 2026-12-09) | W4 | Sección 7 y guía, sección 4.1 |
 | Aprobación de esta especificación y orden de construir | Todo | — |
