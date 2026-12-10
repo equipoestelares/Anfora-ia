@@ -4,7 +4,7 @@ estado: POR VALIDAR
 ambito: Toda comunicación de la marca Ánfora (contenido, prospección, atención)
 dominio: marca-y-comunicacion
 fuente: SRC-0001
-ultima_actualizacion: 2026-12-05
+ultima_actualizacion: 2026-12-09
 ---
 
 # Voz y tono — Ánfora
@@ -35,7 +35,13 @@ Cómo habla la marca. Se aplica a redes, mensajes, guiones de llamada, presentac
 - Display: *"Protege lo que construiste."*
 - Etiquetas: `PENSIÓN · INVERSIÓN · PROTECCIÓN · EDUCACIÓN`
 
+## No se menciona a MetLife `[CONFIRMADO]`
+
+Decisión de la dirección (2026-12-09): **Ánfora no menciona a MetLife** en su contenido de marca, sus piezas ni su publicidad, **tampoco en los descargos legales**, ni en la consultoría ni en la propuesta comercial. Los descargos se redactan neutros, remitiendo al plan contratado y al clausulado vigente de la póliza.
+
+`[POR VALIDAR]` Qué exige la Superintendencia Financiera a la publicidad y a la venta de seguros (por ejemplo, si obliga a identificar a la aseguradora), y cómo se entregan al cliente la póliza y el clausulado, que emite la aseguradora con su nombre.
+
 ## Puntos a validar
 
 - **Voseo o tuteo.** El manual mezcla voseo antioqueño ("tenés", "construiste", "vos tomes") con tuteo en un eslogan ("Lo que construyes hoy"). Hay que decidir una norma `[POR VALIDAR]`.
-- **"No mencionar MetLife".** El manual lo pone como regla de tono. Es coherente con el enfoque comercial del equipo (abrir la conversación por la necesidad, no por el producto), pero el consumidor tiene derecho a saber qué entidad respalda lo que se le ofrece. `[RECOMENDACIÓN]` Limitar esta regla al contenido de marca y a la primera aproximación; en la consultoría y en la propuesta, identificar siempre a MetLife Colombia como aseguradora. Validar con MetLife qué uso de su marca está permitido. Ver [`02-business/processes/proceso-comercial.md`](../../02-business/processes/proceso-comercial.md).
+- **MetLife en la consultoría.** Resuelto (ver la sección anterior): tampoco se menciona en la consultoría ni en la propuesta. Las recomendaciones previas de nombrar a MetLife en los descargos y en la consultoría quedan `HISTÓRICO`. Ver [`02-business/processes/proceso-comercial.md`](../../02-business/processes/proceso-comercial.md).
