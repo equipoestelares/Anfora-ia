@@ -4,7 +4,7 @@ estado: POR VALIDAR
 ambito: Relación Ánfora – MetLife Colombia
 dominio: general
 fuente: "SRC-0004; SRC-0003; SRC-0006; SRC-0002"
-ultima_actualizacion: 2026-12-05
+ultima_actualizacion: 2026-12-09
 ---
 
 # MetLife Colombia
@@ -49,7 +49,7 @@ La pareja **protección y acumulación** de la misión de MetLife es la misma id
 
 ## Argumentos de respaldo para la consultoría
 
-Uso sugerido `[RECOMENDACIÓN]`: dentro de la consultoría, cuando se presenta la aseguradora, y no en la primera aproximación (ver [voz y tono](../../06-marketing/brand/voz-y-tono.md)).
+`HISTÓRICO` Se proponía usarlos dentro de la consultoría, al presentar la aseguradora. Por decisión de la dirección (2026-12-09), Ánfora no menciona a MetLife ante el cliente, ni en la consultoría ni en la propuesta ([voz y tono](../../06-marketing/brand/voz-y-tono.md)). Estos datos quedan como conocimiento interno del equipo.
 
 - Solidez financiera: calificación de Fitch Ratings (comprobar la vigente).
 - Experiencia: más de 155 años y presencia en más de 50 países.

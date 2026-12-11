@@ -4,7 +4,7 @@ estado: POR VALIDAR
 ambito: Imágenes de redes creadas con el kit de piezas de marca
 dominio: marca-y-comunicacion
 fuente: "SRC-0001; 06-marketing/brand/voz-y-tono.md; 06-marketing/content/estrategia-de-contenido.md"
-ultima_actualizacion: 2026-12-05
+ultima_actualizacion: 2026-12-09
 ---
 
 # Tono y reglas
@@ -36,9 +36,9 @@ Resumen operativo para las piezas. Las fuentes oficiales son [voz y tono](../../
 - **Rentabilidad:** prometer rendimientos o rentabilidad. En Ecosistema de Bienestar los fondos son de tasa no garantizada.
 - **Cifras de mercado** (tasas, inflación, pensiones): no van sin fuente ni fecha.
 - **Traslados de régimen pensional:** no se recomiendan sin validación legal.
-- **Condiciones de producto:** no se presentan como propias de Ánfora, porque rigen los clausulados de MetLife.
-- **MetLife en contenido de marca:** el manual dice que no se menciona. `[RECOMENDACIÓN]` La regla aplica al contenido de marca. Nunca se niega ni se disfraza que las soluciones son seguros de MetLife Colombia ([voz y tono](../../brand/voz-y-tono.md)).
-- **Regulación de la publicidad de seguros:** `[POR VALIDAR]` Qué exige la Superintendencia Financiera y qué permite MetLife sobre el uso de su marca.
+- **Condiciones de producto:** no se presentan como propias de Ánfora, porque rigen los clausulados de la póliza (uso interno: son de MetLife).
+- **MetLife:** `[CONFIRMADO]` Decisión de la dirección (2026-12-09): ninguna pieza menciona a MetLife, ni en el texto ni en el descargo ni en logos o imágenes (por ejemplo, certificados con su marca en fotos). Ver [voz y tono](../../brand/voz-y-tono.md).
+- **Regulación de la publicidad de seguros:** `[POR VALIDAR]` Qué exige la Superintendencia Financiera a la publicidad de seguros (por ejemplo, si obliga a identificar a la aseguradora).
 
 ## Urgencia y promociones
 
@@ -46,6 +46,7 @@ Resumen operativo para las piezas. Las fuentes oficiales son [voz y tono](../../
 
 ## Descargo legal
 
+- **Sin MetLife:** `[CONFIRMADO]` El descargo no nombra a la aseguradora. Texto provisional usado: «Las coberturas, los valores asegurados y las condiciones dependen del plan contratado y del clausulado vigente de la póliza.»
 - **Texto exacto:** `[POR DEFINIR]` No hay un descargo aprobado. Mientras falte, las piezas que hablen de productos o cifras quedan como borrador y el descargo se anota como pendiente en `texto-y-pendientes.md`.
 - **En qué piezas va:** `[POR DEFINIR]`
 

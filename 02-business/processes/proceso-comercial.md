@@ -4,7 +4,7 @@ estado: POR VALIDAR
 ambito: Consultores de Ánfora (Colombia)
 dominio: comercial
 fuente: "SRC-0002; SRC-0003 (análisis de necesidades); SRC-0005 (horarios de contacto)"
-ultima_actualizacion: 2026-12-05
+ultima_actualizacion: 2026-12-09
 ---
 
 # Proceso comercial — de la llamada al cierre
@@ -76,10 +76,12 @@ Todo este apartado está `[POR VALIDAR]`: son interpretaciones y recomendaciones
    - no más de un contacto al día ni contacto por varios canales en la misma semana.
 
    La insistencia del seguimiento tiene que caber en esos límites. Además, hay que dar una forma sencilla de dejar de recibir mensajes.
-2. **No mencionar "seguros de vida" en la invitación** es un enfoque válido para abrir la conversación por la necesidad. `[RECOMENDACIÓN]` Nunca negarlo ni disfrazarlo si el prospecto pregunta. En la consultoría, decir con claridad que las soluciones son seguros de MetLife Colombia y entregar la información del producto (coberturas, exclusiones, costos y clausulado).
+2. **No mencionar "seguros de vida" en la invitación** es un enfoque válido para abrir la conversación por la necesidad. `[RECOMENDACIÓN]` Nunca negarlo ni disfrazarlo si el prospecto pregunta, y entregar en la consultoría la información del producto (coberturas, exclusiones, costos y clausulado).
+
+   `[CONFIRMADO]` Decisión de la dirección (2026-12-09): **no se menciona a MetLife** en la consultoría ni en la propuesta comercial (ver [voz y tono](../../06-marketing/brand/voz-y-tono.md)). La recomendación anterior de identificar a MetLife en la consultoría queda `HISTÓRICO`. `[POR VALIDAR]` Cómo se entregan la póliza y el clausulado, que emite la aseguradora con su nombre, y si la Superintendencia Financiera exige identificar a la aseguradora.
 3. **Rentabilidad de la inversión.** En Ecosistema de Bienestar, MetLife describe los fondos como de "tasa no garantizada". `[RECOMENDACIÓN]` No prometer rendimientos.
 4. **Datos de prospectos.** Las bases de prospectos contienen datos personales y requieren autorización de tratamiento. No se guardan en este repositorio.
-5. **Uso de la marca MetLife.** Validar con MetLife cómo puede presentarse Ánfora frente a su red (agencia, consultores, intermediario).
+5. **Relación con MetLife.** Validar con MetLife cómo puede presentarse Ánfora frente a su red (agencia, consultores, intermediario). De cara al cliente, Ánfora no la menciona (punto 2).
 
 ## Herramientas
 

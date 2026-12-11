@@ -72,10 +72,10 @@ flowchart TD
 ### 3.1 Herramienta `buscar_horarios`
 
 1. **¿El lead ya tiene consultor?** Busca el lead en EspoCRM por su teléfono. Si existe y tiene consultor asignado, usa ese consultor (A7) y salta al paso 5.
-2. **Consultores disponibles:** lee en EspoCRM los usuarios activos con "Recibe leads de Laura" = sí y con el calendario compartido, en un orden fijo.
+2. **Consultores disponibles:** lee en EspoCRM las fichas de **Agendamiento automático** con "Activo" = sí, cuyo consultor (usuario asignado) esté activo y tenga el calendario compartido, en un orden fijo.
 3. **Turno:** toma un número del dispensador de turnos (sección 4.2) y, con él, el consultor que le toca. Si ese consultor no tiene ningún espacio en el plazo (P2), pasa al siguiente de la lista; si ninguno tiene espacio, se escala al gerente (P4).
 4. **Crea el lead en EspoCRM**, asignado a ese consultor, con todo el triage, en estado **Prospecto** y con la fuente y el código del anuncio (sección 3.6) (A16, P12). Desde aquí no cambia de consultor (A7).
-5. Lee el horario de disponibilidad del consultor en EspoCRM para el plazo.
+5. Lee en la ficha de Agendamiento automático del consultor sus horarios de cada día de la semana (hasta dos por día).
 6. Consulta en Google Calendar los bloques ocupados del consultor en ese plazo (solo ocupado o libre, sin detalles de sus eventos).
 7. Calcula los espacios de 1 hora dentro de su horario que no choquen con lo ocupado.
 8. Devuelve a Laura 2 o 3 opciones y el consultor asignado.
@@ -109,8 +109,8 @@ Si falla un paso (por ejemplo, se crea el evento pero no el lead), el flujo avis
 | Consultor | Usuario asignado |
 | Fecha y hora | Inicio y fin (1 hora) |
 | Estado | [POR VALIDAR] Estados de la reunión en el CRM de Ánfora (P12) |
-| Enlace de Meet | Campo personalizado |
-| ID del evento en Google Calendar | Campo personalizado, para poder moverlo o cancelarlo |
+| Enlace de Meet | `cEnlaceMeet` |
+| ID del evento en Google Calendar | `cIdEventoGoogle`, para poder moverlo o cancelarlo |
 | Intentos | Se lleva en el campo **"Intentos de agenda"** del lead, que ya existe en el CRM (Primer, Segundo y Tercer intento) (P13) |
 
 Para reagendar, Laura busca en EspoCRM el lead por su teléfono y su reunión vigente (estado en P12). Así la encuentra aunque su memoria se haya reiniciado con `#reinicio`, y el consultor y el gerente ven lo mismo en el CRM.
@@ -149,12 +149,11 @@ La dirección pidió saber de qué red y de qué anuncio llega cada lead (2026-1
 |---|---|---|
 | **Fuente de prospección** (ya existe) | Meta Ads, Google Ads, TikTok Ads | Valores que crea la dirección (P14) |
 | **Código de anuncio** (nuevo, texto) | `MT-0007` | Lo crea la dirección (P14) |
-| **Detalle del anuncio** (nuevo, texto, opcional) | ID del anuncio de Meta y titular | Lo crea la dirección (P14) |
 
 Cómo se captura, según la red:
 
-- **Meta (anuncios que abren WhatsApp):** WhatsApp entrega en el primer mensaje del lead los datos del anuncio (identificador, titular y enlace). n8n los toma y llena la fuente y el detalle sin que el lead haga nada. [POR VALIDAR] Que Chatwoot conserve y reenvíe esos datos a n8n; si no, se usa el método del código.
-- **Google Ads, TikTok Ads y cualquier otro:** esas redes no le pasan a WhatsApp de qué anuncio viene la persona. Cada anuncio usa un enlace de WhatsApp con un **mensaje prellenado que lleva su código**, por ejemplo "Hola, quiero información [GA-0012]". n8n lee el código del primer mensaje, deduce la red por el prefijo y lo guarda; Laura no lo menciona.
+- **Meta:** los anuncios que abren WhatsApp también permiten un mensaje prellenado, así que usan el mismo método del código. [POR VALIDAR] Si además conviene leer los datos del anuncio que WhatsApp entrega en el primer mensaje, como respaldo cuando el lead borra el código.
+- **Todas las redes (Meta, Google, TikTok):** cada anuncio usa un enlace de WhatsApp con un **mensaje prellenado que lleva su código**, por ejemplo "Hola, quiero información [GA-0012]". n8n lee el código del primer mensaje, deduce la red por el prefijo y lo guarda; Laura no lo menciona.
 - **Códigos:** prefijo por red (`MT`, `GA`, `TT`) y un número por anuncio. La lista de códigos y a qué anuncio corresponde la lleva el equipo de pauta. [POR VALIDAR] Dónde se lleva esa lista.
 - **Sin código ni datos de anuncio:** el lead queda sin fuente y el consultor la completa si la conoce.
 
@@ -166,27 +165,27 @@ El código no se pierde con `#reinicio`, porque se guarda en el CRM al crear el 
 
 | Dato | Cómo | Quién lo cambia |
 |---|---|---|
-| Recibe leads de Laura (sí / no) | Campo personalizado en el usuario | Gerente |
-| Horario de disponibilidad (días, horas y excepciones como vacaciones) | **Calendarios de horario laboral** de EspoCRM, asignados al usuario. [POR VALIDAR] que la versión instalada los tenga (existen desde la 7.4); si no, una tabla propia en el CRM | Gerente o consultor |
-| Correo de su Google Calendar | Campo personalizado, si es distinto del correo del usuario | Gerente |
+| Activo en agendamiento automático (sí / no) | Campo de la ficha de **Agendamiento automático** (sección 4.4) | Solo la gerente |
+| Horas en que acepta asesorías, por día de la semana | Campos Lunes a Domingo de la ficha de **Agendamiento automático** (sección 4.4). Las vacaciones y días libres no van aquí: el consultor los marca como ocupados en su Google Calendar | El consultor (la suya) y la gerente (todas) |
+| Calendario de trabajo | El consultor comparte con la cuenta central **su calendario principal** (el de su correo, que debe ser el mismo de su usuario en EspoCRM), con el permiso "Hacer cambios (ver eventos privados como libre/ocupado)". Laura solo mira y agenda en ese calendario; **el consultor es responsable de llevar allí todas sus ocupaciones** (dirección, 2026-12-09). Tiene que ser el principal: probado el 2026-12-09, en el principal el consultor queda como organizador y **anfitrión del Meet**; en un calendario secundario el anfitrión queda siendo la cuenta central y el consultor ni siquiera puede entrar sin invitación | Consultor |
 | Activo | Estado del usuario en EspoCRM | Gerente |
 
-**Entra un consultor:** se crea su usuario, se marca "Recibe leads de Laura", se le asigna su horario y comparte su calendario (sección 6).
-**Sale un consultor:** se desactiva su usuario o se desmarca "Recibe leads de Laura".
+**Entra un consultor:** se crea su usuario; la gerente le crea su ficha de Agendamiento automático y marca "Activo"; el consultor marca sus horas una sola vez y comparte su calendario (sección 6).
+**Sale un consultor:** se desactiva su usuario o la gerente desmarca "Activo" en su ficha.
 
 ### 4.2 Regla de asignación: dispensador de turnos (dirección, 2026-12-09, A15)
 
 **Problema que resuelve:** cada lead corre en su propia ejecución de n8n. Si varios califican al mismo tiempo, todos leerían el CRM en el mismo segundo y quedarían con el mismo consultor.
 
 **Cómo funciona:**
-1. En el Postgres del agente hay **un solo contador** (tabla `turnos_laura`, una fila). No guarda datos de leads ni de consultores: es como el rollo de fichas de un dispensador.
+1. En el Postgres del agente hay **un solo contador** (tabla `turnos_agendamiento`, una fila; creada el 2026-12-09). No guarda datos de leads ni de consultores: es como el rollo de fichas de un dispensador.
 2. Cada lead que califica lo aumenta en 1 con una sola instrucción atómica (`UPDATE … RETURNING`), así que cada ejecución recibe un número distinto aunque lleguen muchas a la vez.
-3. La lista de **consultores disponibles** sale del CRM en el momento (activos, con "Recibe leads de Laura" y calendario compartido), siempre en el mismo orden.
+3. La lista de **consultores disponibles** sale del CRM en el momento (activos, con "Activo" y calendario compartido), siempre en el mismo orden.
 4. El número recorre esa lista: le toca el consultor en la posición *número mod cantidad de disponibles*. Si ese no tiene espacio en el plazo, pasa al siguiente.
 
 **Ejemplo:** 10 leads a la vez con 3 consultores disponibles quedan 4, 3 y 3, y el siguiente grupo sigue desde donde quedó.
 
-**Lo que decide el gerente desde el CRM:** quién entra en la rotación (uno, varios, todos o solo él), marcando o desmarcando "Recibe leads de Laura". Un consultor que entra se suma a la lista desde el siguiente turno.
+**Lo que decide el gerente desde el CRM:** quién entra en la rotación (uno, varios, todos o solo él), marcando o desmarcando "Activo". Un consultor que entra se suma a la lista desde el siguiente turno.
 
 **Dos leads que eligen la misma hora del mismo consultor:** `agendar_asesoria` revisa de nuevo el calendario antes de crear la cita; el primero en confirmar se queda con la hora y al segundo Laura le ofrece otras.
 
@@ -195,6 +194,51 @@ El código no se pierde con `#reinicio`, porque se guarda en el CRM al crear el 
 ### 4.3 Campos del lead
 
 Los campos personalizados del lead en EspoCRM siguen pendientes ([ficha del CRM](../../04-technology/crm/README.md)). Con este diseño son indispensables (sección 3.2, paso 3), junto con los campos personalizados de la reunión (sección 3.3).
+
+### 4.4 Entidad "Agendamiento automático" (dirección, 2026-12-09)
+
+**Por qué una entidad:** en EspoCRM solo el administrador edita a otros usuarios, y los calendarios de horario laboral también son solo del administrador. La dirección pidió que cada consultor configure su horario una sola vez, que la gerente pueda cambiar todos y que la gerente no sea administradora. Se llama "Agendamiento automático" y no "Horario Laura" para que sirva también a otros agentes o canales.
+
+Una ficha por consultor:
+
+| Campo | Tipo | Uso |
+|---|---|---|
+| Nombre | Texto (viene con la entidad) | Nombre del consultor |
+| Asignado a | Usuario (viene con la entidad) | El consultor dueño de la ficha |
+| Activo | Booleano, desmarcado por defecto | Entra o no en la rotación de turnos (sección 4.2) |
+| Lunes inicio 1, Lunes fin 1, Lunes inicio 2, Lunes fin 2 … igual hasta Domingo (28 campos) | Lista de opciones (Enum) con horas cada 30 minutos y una opción vacía | Hasta dos horarios por día, que decide cada consultor: uno si trabaja de corrido, dos si parte el día, ninguno si no atiende (dirección, 2026-12-09). Laura ofrece citas de 1 hora que caben completas dentro de un horario. [POR VALIDAR] Rango de horas de las opciones |
+
+Permisos:
+
+| Rol | Sobre la entidad | Sobre "Activo" |
+|---|---|---|
+| Consultor | Leer y editar la propia; no crear ni borrar | Solo leer |
+| Gerente | Crear, leer y editar todas | Leer y editar |
+| Usuario de API (n8n) | Leer todas | Leer |
+
+### 4.5 Campos del CRM que escribe Laura (leídos de la configuración el 2026-12-09)
+
+| Dato | Campo interno | Valores / regla |
+|---|---|---|
+| Estado del lead | `status` | `Prospecto` al asignar, `Agendado` al agendar; `Seg pasivo` lo pone el CRM (P12, P13) |
+| Intentos de agenda | `cIntentosDeAgenda` | `Primer intento`, `Segundo intento`, `Tercer intento` |
+| Fuente | `source` ("Fuente de prospecto") | `Meta Ads`, `Google Ads`, `Tiktok Ads` |
+| Código de anuncio | `cCodigoDeAnuncio` | Texto |
+| Nombre | `firstName`, `lastName` | |
+| Teléfono | `phoneNumber` | Obligatorio, con +57 |
+| Correo | `emailAddress` | |
+| Edad | `cEdad` | Obligatorio, 0 a 100 |
+| Ingresos | `cIngresos` | Obligatorio, mínimo 4.000.000. Se guarda el **límite inferior del rango** que da el lead; el rango completo va en la descripción (dirección, 2026-12-09). Como Laura solo agenda desde 5 millones, el mínimo del CRM no bloquea |
+| Interés | `cProductoDeInteres` | `Protección`, `Pensión`, `Educación`, `Ahorro - Inversión` (varios) |
+| Ciudad | `addressCity` | |
+| Consultor | `assignedUser` | |
+| Equipos del lead y de la reunión | `teams` | **Siempre** con el equipo del consultor (dirección, 2026-12-09). Se toma el equipo por defecto del usuario del consultor; si no tiene, todos sus equipos. Al lead se le suman a los que ya tenga, sin quitar ninguno. [POR VALIDAR] El rol del usuario de API tiene "Permiso de asignación: no"; funciona porque el usuario de API y el consultor de prueba comparten el equipo "Estelares pruebas". Con consultores de otros equipos, el CRM podría rechazar el guardado |
+| Resumen del triage | `description` | |
+| Estado de la reunión | `status` de Meeting | `Planned`, `Held`, `Not Held` (Planeada, Realizada, No realizada) |
+| Enlace de Meet | `cEnlaceMeet` de Meeting (URL) | Creado el 2026-12-09 |
+| ID del evento de Google | `cIdEventoGoogle` de Meeting (texto) | Creado el 2026-12-09. Laura lo usa para reagendar o cancelar |
+
+**Permisos del usuario de API del CRM** (rol "asistente virtual", ajustado con aprobación de la dirección el 2026-12-09): Leads crear, leer todos y editar todos, sin borrar; Reuniones crear, leer todas y editar todas, sin borrar (para reagendar y cancelar: encontrar la reunión del lead, con el ID del evento de Google, y actualizarla); Usuarios leer todos. La disponibilidad se valida siempre en Google Calendar, no en las reuniones del CRM.
 
 ## 5. Aviso al gerente por Telegram
 
@@ -248,6 +292,16 @@ El texto de "Qué pasa" lo escribe Laura en una o dos frases. El enlace lleva a 
 
 Por ser un repositorio público, aquí no se escribe el correo de la cuenta central.
 
+### 6.1 Resultado de la prueba de Meet (2026-12-09)
+
+| Prueba | Resultado |
+|---|---|
+| Evento creado por la cuenta central en el **calendario secundario** del consultor | Se crea con Meet, pero el anfitrión es la cuenta central: el consultor no puede entrar sin que lo admitan. Descartado |
+| Igual, invitando también al consultor | Entra, pero como invitado: no puede admitir a otros, sacar participantes ni terminar la llamada. Descartado por la dirección |
+| Evento creado por la cuenta central en el **calendario principal** del consultor | El consultor es organizador y **anfitrión del Meet**. Es el diseño elegido |
+
+Para la construcción: fijar la zona horaria `America/Bogota` en los flujos. En la prueba el evento quedó en la zona de n8n (Nueva York), que hoy coincide con Bogotá pero se desfasa una hora con el horario de verano de EE. UU.
+
 ## 7. Pendiente de definir
 
 | # | Pendiente | Propuesta mientras tanto |
@@ -260,17 +314,17 @@ Por ser un repositorio público, aquí no se escribe el correo de la cuenta cent
 | P6 | ~~Reagendar por WhatsApp~~ | Incluido desde el piloto (A12, sección 3.4) |
 | P7 | Aviso de tratamiento de datos (P10), ahora que se pide el correo | Sigue pendiente; es más necesario con este diseño |
 | P8 | Qué datos del lead viajan a Telegram | Solo nombre, consultor y motivo; nada de ingresos ni edad |
-| P9 | Canal para avisar al consultor de una cita nueva, reagendada o cancelada (A12, A13) | [POR VALIDAR] Opciones: WhatsApp (mensaje que inicia la empresa: fuera de la ventana de 24 h exige una plantilla aprobada por Meta y tiene costo), Telegram (gratis, si los consultores lo usan), correo, o notificación de EspoCRM. Además, el cambio ya se ve en su Google Calendar |
+| P9 | Canal para avisar al consultor de una cita nueva, reagendada o cancelada (A12, A13) | [POR VALIDAR] Opciones: WhatsApp (mensaje que inicia la empresa: fuera de la ventana de 24 h exige una plantilla aprobada por Meta y tiene costo), Telegram (gratis, si los consultores lo usan), correo, o notificación de EspoCRM. Además, el cambio ya se ve en su Google Calendar. **Dirección (2026-12-09):** si el lead ya tiene consultor asignado y necesita hablar con él, **no** se pasa la conversación al equipo Asesores de Chatwoot: se **notifica a su consultor** que el lead quiere hablar con él. Se construye al final del piloto |
 | P10 | Cuántas veces se puede mover una cita y con cuánta anticipación | 2 veces; no mover con menos de 2 horas de anticipación (se escala al gerente) |
 | P11 | Si cancelar también lo hace Laura | Sí, después de ofrecer reagendar (sección 3.4) |
 | P12 | Estados del CRM que usa Laura | CONFIRMADO por la dirección (2026-12-09): lead al asignarlo = **Prospecto**; lead con asesoría agendada = **Agendado**. [POR VALIDAR] Estados de la reunión (vigente, realizada, cancelada), si las citas usan la entidad Reunión |
 | P13 | Uso del campo "Intentos de agenda" del lead (Primer, Segundo, Tercer intento) | CONFIRMADO por la dirección (2026-12-09): cuenta igual una **reprogramación** que una **inasistencia** (no canceló y no se conectó). La primera cita es el primer intento y cada reprogramación o inasistencia sube uno. Al llegar al tercer intento, el lead pasa automáticamente a **Seguimiento pasivo** y **por ahora no se genera ninguna notificación** (dirección, 2026-12-09; reemplaza el tope de P10). Ese cambio **ya lo hace el CRM**; el flujo no toca el estado. Si un lead en Seguimiento pasivo vuelve a escribir, **es recuperable**: Laura le responde dudas y le ofrece agendar de nuevo con el mismo consultor (dirección, 2026-12-09). Al agendar de nuevo, el lead pasa a **Agendado** y "Intentos de agenda" vuelve a **Primer intento** (dirección, 2026-12-09). [POR VALIDAR] Cómo se detecta la inasistencia (la marca el consultor en el CRM) |
-| P14 | Valores de "Fuente de prospección" y campos de anuncio (sección 3.6) | La dirección los crea en el CRM (2026-12-09): valores Meta Ads, Google Ads y TikTok Ads, y los campos "Código de anuncio" y "Detalle del anuncio". Falta confirmar los nombres internos de los campos para la API |
+| P14 | Valores de "Fuente de prospección" y campos de anuncio (sección 3.6) | La dirección los crea en el CRM (2026-12-09): valores Meta Ads, Google Ads y TikTok Ads, y el campo "Código de anuncio". El código identifica el anuncio; no se guarda un detalle aparte (dirección, 2026-12-09). Falta confirmar los nombres internos de los campos para la API |
 
 ## 8. Orden de construcción sugerido
 
 1. **Decisión de la dirección** (`DEC-0010`) que apruebe este diseño.
-2. **EspoCRM:** campos del lead, campo "Recibe leads de Laura" y horarios de disponibilidad. Rol del usuario de API con lectura de usuarios y equipos, y creación y edición de leads y reuniones. Validar la versión.
+2. **EspoCRM:** campos del lead, entidad **Agendamiento automático** con sus permisos (sección 4.4). Rol del usuario de API con lectura de usuarios y equipos, y creación y edición de leads y reuniones. Validar la versión.
 3. **Google:** cuenta central, credencial en n8n y prueba con un consultor (sección 6).
 4. **Telegram:** ~~bot, credencial y `chat_id` del gerente~~ (hecho el 2026-12-09: credencial `Telegram Laura Anfora`; alertas de error publicadas).
 5. **n8n:** contador de turnos y subflujos `buscar_horarios`, `agendar_asesoria`, `reagendar_asesoria` y `escalar_a_gerente`. Canal de aviso al consultor (P9).
