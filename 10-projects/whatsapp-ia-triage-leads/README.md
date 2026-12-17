@@ -42,7 +42,7 @@ El foco es **desarrollar tecnología de automatización** y **documentar todo el
 | [`ESPECIFICACION-FLUJO-ATENCION.md`](ESPECIFICACION-FLUJO-ATENCION.md) | Diseño detallado de los workflows (nodos, herramientas, prompt, errores y pruebas). Es una RECOMENDACIÓN pendiente de aprobar antes de construir. |
 | [`DISENO-RAG.md`](DISENO-RAG.md) | Diseño del RAG de Laura: base de conocimiento en GitHub, carga en pgvector, actualización y consulta. Aprobado (`DEC-0007`), construido y en uso. |
 | [`DISENO-AGENDA.md`](DISENO-AGENDA.md) | Agendamiento automático: Laura elige consultor desde EspoCRM, valida su horario y su Google Calendar, agenda y reagenda la asesoría virtual con Meet (avisando al consultor), crea el lead en el CRM y escala al gerente por Telegram. Es una RECOMENDACIÓN pendiente de aprobar (`DEC-0010`). |
-| [`09-ai/prompts/laura-system-prompt.md`](../../09-ai/prompts/laura-system-prompt.md) | Prompt de sistema de Laura: fuente de verdad y versiones. En producción, la v9.2 (2026-12-15). |
+| [`09-ai/prompts/laura-system-prompt.md`](../../09-ai/prompts/laura-system-prompt.md) | Prompt de sistema de Laura: fuente de verdad y versiones. En producción, la v9.3 (2026-12-17). |
 | [`WORKFLOWS-N8N.md`](WORKFLOWS-N8N.md) | Workflows en n8n (en producción): inventario, cómo funcionan, escalamiento, anuncio de origen, avisos por Telegram, asesores habilitados, pruebas y pendientes. |
 | [`GUIA-CONFIGURACION.md`](GUIA-CONFIGURACION.md) | Pasos que hace el equipo en Chatwoot, EspoCRM, la VPS (Postgres) y las credenciales de n8n antes de construir. |
 | [`ANALISIS-FLUJOS-REFERENCIA.md`](ANALISIS-FLUJOS-REFERENCIA.md) | Revisión de tres flujos existentes de atención por WhatsApp: errores, mejoras y base propuesta. Es una RECOMENDACIÓN. |

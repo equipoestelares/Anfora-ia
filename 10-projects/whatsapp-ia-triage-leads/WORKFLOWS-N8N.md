@@ -46,11 +46,11 @@ Credenciales usadas (solo los nombres): `Chatwoot API Anfora`, `OpenAI Anfora`, 
 6. **Laura responde:**
    - Agente de IA de OpenAI con memoria en Postgres por teléfono (últimos 20 mensajes).
    - Herramientas: `consultar_informacion`, `registrar_triage`, `buscar_horarios`, `agendar_asesoria`, `reagendar_asesoria`, `cancelar_asesoria` y `escalar_a_gerente`.
-   - La respuesta se divide por líneas `---` y se envía con una pausa entre mensajes.
+   - Desde la v9.3, Laura responde en un solo mensaje, porque Meta cobra por cada mensaje enviado. El flujo todavía sabe partir la respuesta por líneas `---` y enviarla con una pausa entre mensajes, pero el prompt le pide no usarlas.
    - **Si el agente falla:** envía "Disculpa, tuve un inconveniente para responderte. Ya le avisé a nuestro equipo y alguien se comunicará contigo pronto 🙌" y escala a la gerente. No pone la etiqueta `humano`.
 7. **Retoma:** registra el mensaje del cliente y programa el seguimiento según la marca `[seguimiento: si/no]` de Laura.
 
-El prompt está en [`09-ai/prompts/laura-system-prompt.md`](../../09-ai/prompts/laura-system-prompt.md) (v9.2).
+El prompt está en [`09-ai/prompts/laura-system-prompt.md`](../../09-ai/prompts/laura-system-prompt.md) (v9.3).
 
 ## 2.1 Memoria y `#reinicio`
 
