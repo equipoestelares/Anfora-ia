@@ -119,7 +119,6 @@ La dirección decidió probar en caliente (2026-12-16). Qué revisar en las prim
 
 ## 6. Pendientes conocidos
 
-- Al 2026-12-16 hay tres asesoras habilitadas que cumplen todo lo de la sección 3. Cada asesor nuevo debe cumplir los mismos requisitos.
 - Decisiones de la dirección con la gerente: A27, P16, estado "Cancelada" en la lista de reuniones canceladas del CRM y revisión de KB-0003 ([`DISENO-AGENDA.md`](DISENO-AGENDA.md)).
 - Prueba con anuncio real de Meta.
 - Pasar los avisos al chat de la gerente cuando la dirección lo decida.
