@@ -56,7 +56,7 @@ El prompt está en [`09-ai/prompts/laura-system-prompt.md`](../../09-ai/prompts/
 
 - **Memoria:** tabla `n8n_chat_histories`, con clave `wa:<teléfono>`. Laura recuerda al lead aunque Chatwoot abra una conversación nueva.
 - **Mensajes de asesores:** antes de responder, Laura recibe los últimos mensajes no privados escritos por personas del equipo, para no repetir ni contradecir.
-- **`#reinicio`:** una nota privada con ese texto exacto borra la memoria de Laura para ese teléfono, vacía el buffer y deja una nota de confirmación. Sirve también para repetir pruebas con el mismo número.
+- **`#reinicio`:** una nota privada con ese texto exacto borra la memoria de Laura para ese teléfono, vacía el buffer, quita la etiqueta `humano` si la tenía (desde el 2026-12-17) y deja una nota de confirmación. Sirve también para repetir pruebas con el mismo número.
 - [POR VALIDAR] Cuánto tiempo se conservan los datos personales en la memoria.
 
 ## 2.2 Escalamiento a la gerente
