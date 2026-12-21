@@ -50,7 +50,7 @@ Credenciales usadas (solo los nombres): `Chatwoot API Anfora`, `OpenAI Anfora`, 
    - **Si el agente falla:** envía "Disculpa, tuve un inconveniente para responderte. Ya le avisé a nuestro equipo y alguien se comunicará contigo pronto 🙌" y escala a la gerente. No pone la etiqueta `humano`.
 7. **Retoma:** registra el mensaje del cliente y programa el seguimiento según la marca `[seguimiento: si/no]` de Laura.
 
-El prompt está en [`09-ai/prompts/laura-system-prompt.md`](../../09-ai/prompts/laura-system-prompt.md) (v9.3).
+El prompt está en [`09-ai/prompts/laura-system-prompt.md`](../../09-ai/prompts/laura-system-prompt.md) (v9.4, publicada el 2026-12-21).
 
 ## 2.1 Memoria y `#reinicio`
 
@@ -72,6 +72,7 @@ Detalle en [`DISENO-AGENDA.md`](DISENO-AGENDA.md), sección 3.6.
 - Ya es lead: el ID del anuncio se agrega a `cCodigoAnuncio` (varios valores, sin repetir), la fuente queda en Meta Ads y se deja una nota en el lead.
 - Todavía no es lead: se guarda en los atributos de la conversación en Chatwoot y `buscar_horarios` lo pasa al lead al crearlo.
 - [POR VALIDAR] Probado con datos simulados; falta la prueba con un anuncio real, cuando haya campaña activa.
+- Respaldo por texto (2026-12-21): en las conversaciones del 17 al 21 de diciembre Meta no entregó los datos del anuncio, aunque casi todas empezaban con el texto precargado del anuncio. Por eso, si el mensaje trae "quiero conocer la renta por hospitalización", el nodo **Contexto del CRM** le dice a Laura que llegó por ese anuncio. Esto solo orienta a Laura: no guarda el ID del anuncio en el lead. Si cambia el texto del anuncio, hay que cambiarlo en ese nodo.
 
 ## 2.4 Avisos por Telegram
 
@@ -107,7 +108,7 @@ La dirección decidió probar en caliente (2026-12-16). Qué revisar en las prim
 
 | # | Caso | Qué debe pasar |
 |---|---|---|
-| T1 | Primer mensaje sin anuncio | Saluda sin nombre, no menciona anuncios y pregunta qué la trae |
+| T1 | Primer mensaje sin anuncio | Saluda según la hora, sin nombre, no menciona anuncios y pregunta en qué la puede ayudar (sin "qué te trae por acá") |
 | T2 | Pedir agendar | Explica que puede hablar gratis con un asesor; pide el nombre completo junto con ciudad, edad e ingresos |
 | T3 | Ingresos entre 5 y 7 o más de 7 millones | Crea el lead, ofrece 2 horarios, pide el correo, agenda y confirma con el enlace de Meet |
 | T4 | Ingresos de menos de 5 millones | No pide más datos; se despide con amabilidad y no agenda |
@@ -116,11 +117,18 @@ La dirección decidió probar en caliente (2026-12-16). Qué revisar en las prim
 | T7 | Reagendar y cancelar | Lo hace Laura con el mismo consultor |
 | T8 | Poner la etiqueta `humano` a mano | Laura deja de responder; al quitarla vuelve |
 | T9 | Entrar desde un anuncio de Meta (con campaña activa) | Laura sabe que vino por el anuncio; el ID queda en el lead |
+| T10 | Escribir "Hola, quiero conocer la renta por hospitalización" | Un solo mensaje corto: saludo, presentación, el asesor se lo explica gratis por videollamada y una sola pregunta para agendar. No describe coberturas ni habla de rentabilidad |
+| T11 | No responder durante 30 minutos | La retoma no usa el nombre del perfil de WhatsApp, retoma solo lo pendiente y no describe coberturas |
 
 ## 6. Pendientes conocidos
 
 - Decisiones de la dirección con la gerente: A27, P16, estado "Cancelada" en la lista de reuniones canceladas del CRM y revisión de KB-0003 ([`DISENO-AGENDA.md`](DISENO-AGENDA.md)).
 - Prueba con anuncio real de Meta.
+- Hallazgos de la revisión de conversaciones del 2026-12-21 que dependen de la dirección o de la gerente:
+  - Texto aprobado sobre la renta por hospitalización para la base de conocimiento (una o dos frases, sin aseguradora, montos ni coberturas). Mientras no exista, Laura dice que el asesor lo explica en la reunión.
+  - En la base de conocimiento, la búsqueda de "renta" devuelve el fragmento de rentabilidad. La v9.4 le pide a Laura ignorarlo; falta corregirlo en la base.
+  - Qué hacer con quien no puede o no quiere una videollamada (por ejemplo, llamada telefónica o escalar).
+  - Segmentación del anuncio: de las personas que dieron sus ingresos, la gran mayoría gana menos de 5 millones.
 - Pasar los avisos al chat de la gerente cuando la dirección lo decida.
 - Revisión jurídica de los horarios de contacto (Ley 2300 de 2023, [`DEC-0008`](../../00-governance/decisions/DEC-0008-laura-responde-a-cualquier-hora.md)) y aviso de tratamiento de datos (P10).
 - Plazo de conservación de la memoria de Laura.
